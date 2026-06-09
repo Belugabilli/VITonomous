@@ -3,9 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Vitonomous — Building the Future Through Innovation. Student-led initiative in AI, cloud, and automation.">
+  <meta name="description" content="VITonomous — student-led innovation lab building the future through AI, cloud computing, automation, and impactful digital solutions. Based at VIT Bhopal.">
+  <meta name="keywords" content="VITonomous, innovation, AI, cloud computing, automation, VIT Bhopal, student startup, technology, software development">
+  <meta name="author" content="VITonomous Team">
   <meta name="theme-color" content="#000000">
-  <title>Vitonomous | Innovation Lab</title>
+  <meta property="og:title" content="VITonomous | Building the Future Through Innovation">
+  <meta property="og:description" content="Student-led innovation initiative focused on AI, cloud, and automation. Meet the team behind VITonomous.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://VITonomous.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VITonomous — Innovation Lab">
+  <meta name="twitter:description" content="Building the Future Through Innovation">
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <link rel="apple-touch-icon" href="/images/logo.png">
+  <title>VITonomous | Innovation Lab — AI · Cloud · Automation</title>
   <style>
     * {
       margin: 0;
@@ -13,9 +24,8 @@
       box-sizing: border-box;
     }
 
-    /* Apple-like font stack – San Francisco inspired, premium fallback */
     body {
-      font-family: -apple-system, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Helvetica Neue', Helvetica, sans-serif;
+      font-family: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Helvetica, sans-serif;
       background-color: #000000;
       color: #f5f5f7;
       scroll-behavior: smooth;
@@ -23,84 +33,91 @@
       line-height: 1.4;
     }
 
-    /* custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #141414;
+      background: #0a0a0a;
     }
     ::-webkit-scrollbar-thumb {
-      background: #555;
+      background: #444;
       border-radius: 8px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #888;
+      background: #777;
     }
 
-    /* smooth reveal base */
+    /* premium reveal animations */
     .reveal {
       opacity: 0;
-      transform: translateY(32px);
+      transform: translateY(40px) scale(0.98);
       transition: opacity 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
     }
     .reveal.active {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
-    /* staggered cards */
     .stagger-card {
       opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+      transform: translateY(50px);
+      transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.8, 0.4, 1);
     }
     .stagger-card.active {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* floating ambient elements */
-    .floating-glow {
+    /* floating ambient particles */
+    .floating-orb {
       position: fixed;
-      width: 40vw;
-      height: 40vw;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(80,80,120,0.25) 0%, rgba(0,0,0,0) 70%);
+      background: radial-gradient(circle, rgba(100,100,140,0.2) 0%, rgba(0,0,0,0) 80%);
       pointer-events: none;
-      z-index: -2;
-      filter: blur(70px);
+      z-index: -1;
+      filter: blur(60px);
       will-change: transform;
     }
 
-    /* navbar glass */
+    /* navbar premium */
     .navbar {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       padding: 1.2rem 5%;
-      backdrop-filter: blur(18px);
-      background: rgba(0, 0, 0, 0.55);
-      border-bottom: 0.5px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      background: rgba(0, 0, 0, 0.5);
+      border-bottom: 0.5px solid rgba(255,255,255,0.06);
       z-index: 1000;
-      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
     }
     .navbar.scrolled {
-      padding: 0.65rem 5%;
-      background: rgba(0, 0, 0, 0.78);
+      padding: 0.7rem 5%;
+      background: rgba(0, 0, 0, 0.75);
       backdrop-filter: blur(24px);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
     }
     .nav-container {
-      max-width: 1400px;
+      max-width: 1440px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .logo {
-      font-size: 1.7rem;
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+    .logo-text {
+      font-size: 1.6rem;
       font-weight: 600;
       letter-spacing: -0.02em;
       background: linear-gradient(135deg, #fff, #aaa);
@@ -110,29 +127,44 @@
     }
     .nav-links {
       display: flex;
-      gap: 2.5rem;
+      gap: 2.8rem;
     }
     .nav-links a {
-      color: #f5f5f7;
+      color: #e8e8ed;
       text-decoration: none;
       font-size: 1rem;
       font-weight: 500;
-      transition: opacity 0.2s;
+      transition: all 0.2s;
       letter-spacing: -0.2px;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #fff, #aaa);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
     }
     .nav-links a:hover {
-      opacity: 0.65;
+      opacity: 1;
+      color: white;
     }
     @media (max-width: 700px) {
       .nav-links { gap: 1.5rem; }
-      .logo { font-size: 1.3rem; }
+      .logo-text { font-size: 1.3rem; }
+      .logo-img { width: 28px; height: 28px; }
       .navbar { padding: 1rem 5%; }
     }
 
-    /* sections */
     section {
       padding: 7rem 5%;
-      max-width: 1400px;
+      max-width: 1440px;
       margin: 0 auto;
     }
     .hero {
@@ -143,22 +175,28 @@
       align-items: center;
       text-align: center;
       padding-top: 5rem;
+      position: relative;
     }
     .hero h1 {
-      font-size: clamp(3.8rem, 10vw, 7rem);
+      font-size: clamp(4rem, 12vw, 7.5rem);
       font-weight: 700;
-      letter-spacing: -0.02em;
-      background: linear-gradient(125deg, #FFFFFF 30%, #b0b3b8 80%);
+      letter-spacing: -0.03em;
+      background: linear-gradient(125deg, #FFFFFF 20%, #b5b8c0 80%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       margin-bottom: 1rem;
+      animation: heroGlow 3s infinite alternate;
+    }
+    @keyframes heroGlow {
+      0% { text-shadow: 0 0 0px rgba(255,255,255,0); }
+      100% { text-shadow: 0 0 20px rgba(255,255,255,0.08); }
     }
     .hero p {
-      font-size: clamp(1.2rem, 4vw, 1.8rem);
-      color: #a1a1a6;
+      font-size: clamp(1.2rem, 4vw, 1.9rem);
+      color: #a1a1a8;
       font-weight: 460;
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
     }
     .scroll-indicator {
       position: absolute;
@@ -169,13 +207,13 @@
       flex-direction: column;
       align-items: center;
       gap: 0.5rem;
-      opacity: 0.6;
+      opacity: 0.5;
       transition: opacity 0.3s;
     }
     .mouse {
       width: 28px;
       height: 44px;
-      border: 2px solid #ccc;
+      border: 2px solid #aaa;
       border-radius: 20px;
       position: relative;
     }
@@ -189,11 +227,11 @@
       left: 50%;
       transform: translateX(-50%);
       border-radius: 2px;
-      animation: scrollWheel 2s infinite;
+      animation: scrollWheel 2.2s infinite;
     }
     @keyframes scrollWheel {
       0% { opacity: 1; transform: translateX(-50%) translateY(0);}
-      80% { opacity: 0; transform: translateX(-50%) translateY(15px);}
+      80% { opacity: 0; transform: translateX(-50%) translateY(16px);}
       100% { opacity: 0; transform: translateX(-50%) translateY(0);}
     }
 
@@ -207,132 +245,163 @@
     }
     .stat-card {
       flex: 1;
-      background: rgba(20,20,28,0.6);
-      backdrop-filter: blur(8px);
+      background: rgba(18,18,24,0.6);
+      backdrop-filter: blur(12px);
       border-radius: 2rem;
       padding: 2rem;
       text-align: center;
-      border: 0.5px solid rgba(255,255,255,0.08);
-      transition: transform 0.2s ease;
+      border: 0.5px solid rgba(255,255,255,0.05);
+      transition: all 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-6px);
+      background: rgba(30,30,38,0.7);
+      border-color: rgba(255,255,255,0.15);
     }
     .stat-number {
-      font-size: 3rem;
+      font-size: 3.2rem;
       font-weight: 700;
+      background: linear-gradient(135deg, #fff, #aaa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    /* team grid */
+
+    /* team grid premium */
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2.2rem;
       margin-top: 3rem;
     }
     .team-card {
-      background: rgba(18,18,22,0.7);
-      backdrop-filter: blur(12px);
+      background: rgba(15,15,20,0.7);
+      backdrop-filter: blur(14px);
       border-radius: 2rem;
-      padding: 1.8rem;
+      padding: 2rem 1.5rem;
       text-align: center;
-      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-      border: 0.5px solid rgba(255,255,255,0.05);
-      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      transition: all 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+      border: 0.5px solid rgba(255,255,255,0.04);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
     }
     .team-card:hover {
-      transform: translateY(-12px) scale(1.01);
-      background: rgba(30,30,38,0.8);
+      transform: translateY(-14px) scale(1.01);
+      background: rgba(28,28,36,0.85);
       border-color: rgba(255,255,255,0.2);
-      box-shadow: 0 25px 40px rgba(0,0,0,0.5);
+      box-shadow: 0 30px 50px -15px rgba(0,0,0,0.6);
     }
     .team-img {
-      width: 130px;
-      height: 130px;
+      width: 140px;
+      height: 140px;
       border-radius: 50%;
       object-fit: cover;
       margin-bottom: 1.2rem;
-      border: 2px solid rgba(255,255,255,0.2);
-      transition: transform 0.3s;
+      border: 2.5px solid rgba(255,255,255,0.2);
+      transition: transform 0.4s;
     }
     .team-card:hover .team-img {
-      transform: scale(1.02);
+      transform: scale(1.03);
+      border-color: rgba(255,255,255,0.5);
     }
     .team-name {
-      font-size: 1.6rem;
-      font-weight: 600;
+      font-size: 1.7rem;
+      font-weight: 620;
       letter-spacing: -0.3px;
     }
     .team-role {
-      color: #acacb5;
+      color: #bcbcc5;
       font-weight: 500;
       margin: 0.4rem 0;
+      font-size: 0.95rem;
     }
     .team-detail {
       font-size: 0.85rem;
-      color: #8e8e93;
-      margin: 0.5rem 0;
+      color: #8e8e98;
+      margin: 0.4rem 0;
     }
     .contact-links {
-      margin-top: 1rem;
+      margin-top: 1.2rem;
       display: flex;
       justify-content: center;
-      gap: 1rem;
+      gap: 1.2rem;
     }
     .contact-links a {
       color: #ccc;
       text-decoration: none;
       font-size: 0.85rem;
-      transition: color 0.2s;
+      font-weight: 500;
+      transition: all 0.2s;
+      padding: 0.3rem 0.7rem;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.05);
     }
     .contact-links a:hover {
       color: white;
+      background: rgba(255,255,255,0.12);
     }
 
-    /* contact section premium card */
     .contact-card {
-      background: linear-gradient(135deg, rgba(25,25,30,0.9), rgba(10,10,15,0.9));
-      backdrop-filter: blur(18px);
-      border-radius: 2.5rem;
-      padding: 3rem;
+      background: linear-gradient(135deg, rgba(22,22,28,0.95), rgba(12,12,16,0.95));
+      backdrop-filter: blur(20px);
+      border-radius: 3rem;
+      padding: 3.5rem;
       text-align: center;
-      max-width: 700px;
+      max-width: 750px;
       margin: 2rem auto;
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.08);
       transition: all 0.3s;
     }
+    .contact-card:hover {
+      border-color: rgba(255,255,255,0.2);
+      transform: scale(1.01);
+    }
     .contact-email {
-      font-size: 1.8rem;
-      font-weight: 500;
-      background: rgba(255,255,255,0.1);
+      font-size: 1.9rem;
+      font-weight: 520;
+      background: rgba(255,255,255,0.06);
       display: inline-block;
-      padding: 0.6rem 1.6rem;
-      border-radius: 60px;
-      letter-spacing: -0.2px;
+      padding: 0.8rem 2rem;
+      border-radius: 80px;
+      letter-spacing: -0.3px;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: all 0.25s;
+    }
+    .contact-email:hover {
+      background: rgba(255,255,255,0.15);
+      transform: scale(1.02);
     }
     .copy-toast {
       position: fixed;
-      bottom: 25px;
+      bottom: 30px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1c1c1e;
-      backdrop-filter: blur(20px);
+      background: #1d1d1f;
+      backdrop-filter: blur(28px);
       color: white;
-      padding: 0.7rem 1.6rem;
+      padding: 0.8rem 1.8rem;
       border-radius: 60px;
       font-size: 0.9rem;
       z-index: 2000;
       opacity: 0;
       transition: opacity 0.2s;
       pointer-events: none;
+      font-weight: 500;
     }
     footer {
       text-align: center;
       padding: 2.5rem 5%;
-      border-top: 0.5px solid rgba(255,255,255,0.06);
+      border-top: 0.5px solid rgba(255,255,255,0.05);
       font-size: 0.85rem;
       color: #888;
     }
+    h2 {
+      font-size: clamp(2.6rem, 7vw, 3.8rem);
+      font-weight: 620;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+    }
 
-    /* intro overlay cinematic */
+    /* INTRO CINEMATIC ULTRA PREMIUM */
     .intro-overlay {
       position: fixed;
       top: 0;
@@ -345,57 +414,69 @@
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      transition: opacity 1.2s cubic-bezier(0.2, 0.9, 0.4, 1);
+      transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
       pointer-events: none;
     }
-    .intro-text {
-      font-size: clamp(3rem, 12vw, 6rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: white;
+    .intro-container {
       text-align: center;
-      animation: fadeScaleUp 0.8s ease-out;
-      will-change: transform, opacity;
     }
-    @keyframes fadeScaleUp {
-      0% { opacity: 0; transform: scale(0.96);}
-      100% { opacity: 1; transform: scale(1);}
+    .intro-greeting {
+      font-size: clamp(3rem, 14vw, 7rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff, #aaaaaa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: scale(0.92);
+      animation: introPop 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.2) forwards;
+    }
+    @keyframes introPop {
+      0% { opacity: 0; transform: scale(0.92); filter: blur(4px);}
+      100% { opacity: 1; transform: scale(1); filter: blur(0);}
+    }
+    .intro-sub {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: #aaa;
+      letter-spacing: 2px;
+      opacity: 0;
+      animation: fadeInUp 0.5s 0.3s forwards;
+    }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0);}
+      from { opacity: 0; transform: translateY(10px);}
     }
     .hide-intro {
       opacity: 0;
       visibility: hidden;
     }
-    /* utility */
-    h2 {
-      font-size: clamp(2.4rem, 6vw, 3.5rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-bottom: 2rem;
-    }
-    .glass-stat {
-      background: rgba(20,20,28,0.4);
-      backdrop-filter: blur(12px);
-    }
     @media (max-width: 768px) {
-      section { padding: 4rem 1.5rem; }
-      .team-grid { gap: 1.2rem; }
+      section { padding: 4rem 1.8rem; }
+      .contact-email { font-size: 1.2rem; padding: 0.6rem 1.2rem; }
     }
-    button, a { cursor: pointer; }
   </style>
 </head>
 <body>
 
 <div class="intro-overlay" id="introOverlay">
-  <div class="intro-text" id="introAnimatedText">Hello</div>
+  <div class="intro-container">
+    <div class="intro-greeting" id="greetingText">Hello</div>
+    <div class="intro-sub">VITonomous · innovation unveiled</div>
+  </div>
 </div>
 
-<!-- floating ambient light elements -->
-<div class="floating-glow" style="top: 10%; left: -10%;"></div>
-<div class="floating-glow" style="bottom: 10%; right: -5%; background: radial-gradient(circle, rgba(100,100,180,0.2) 0%, rgba(0,0,0,0) 70%);"></div>
+<div class="floating-orb" style="width: 60vw; height: 60vw; top: -20%; left: -20%;"></div>
+<div class="floating-orb" style="width: 50vw; height: 50vw; bottom: -10%; right: -15%; background: radial-gradient(circle, rgba(90,90,150,0.2) 0%, rgba(0,0,0,0) 80%);"></div>
+<div class="floating-orb" style="width: 40vw; height: 40vw; top: 40%; left: 60%; background: radial-gradient(circle, rgba(130,130,180,0.12) 0%, transparent 80%);"></div>
 
 <nav class="navbar" id="navbar">
   <div class="nav-container">
-    <div class="logo">Vitonomous</div>
+    <div class="logo-area">
+      <img src="/images/logo.png" alt="VITonomous Logo" class="logo-img" onerror="this.style.display='none'">
+      <span class="logo-text">VITonomous</span>
+    </div>
     <div class="nav-links">
       <a href="#home">Home</a>
       <a href="#about">About</a>
@@ -407,89 +488,61 @@
 
 <main>
   <section id="home" class="hero">
-    <h1 class="reveal">Vitonomous</h1>
+    <h1 class="reveal">VITonomous</h1>
     <p class="reveal">Building the Future Through Innovation.</p>
     <div class="scroll-indicator">
       <div class="mouse"></div>
-      <span style="font-size: 0.75rem;">Scroll</span>
+      <span style="font-size: 0.7rem; letter-spacing: 1px;">EXPLORE</span>
     </div>
   </section>
 
   <section id="about">
     <h2 class="reveal">About Us</h2>
-    <div class="reveal" style="max-width: 800px; font-size: 1.2rem; line-height: 1.5; color: #ddd;">
-      Vitonomous is a student-led innovation initiative focused on technology, software development, artificial intelligence, cloud computing, automation, and impactful digital solutions. Our mission is to transform ideas into meaningful products while fostering collaborative learning and innovation.
+    <div class="reveal" style="max-width: 820px; font-size: 1.25rem; line-height: 1.55; color: #e0e0e6;">
+      VITonomous is a student-led innovation initiative focused on technology, software development, artificial intelligence, cloud computing, automation, and impactful digital solutions. Our mission is to transform ideas into meaningful products while fostering collaborative learning and innovation.
     </div>
     <div class="stats-grid">
-      <div class="stat-card stagger-card">
-        <div class="stat-number">5+</div>
-        <div>Active Projects</div>
-      </div>
-      <div class="stat-card stagger-card">
-        <div class="stat-number">4</div>
-        <div>Core Innovators</div>
-      </div>
-      <div class="stat-card stagger-card">
-        <div class="stat-number">2025</div>
-        <div>Founded</div>
-      </div>
-      <div class="stat-card stagger-card">
-        <div class="stat-number">100%</div>
-        <div>Student Driven</div>
-      </div>
+      <div class="stat-card stagger-card"><div class="stat-number">8+</div><div>Breakthrough Ideas</div></div>
+      <div class="stat-card stagger-card"><div class="stat-number">4</div><div>Core Innovators</div></div>
+      <div class="stat-card stagger-card"><div class="stat-number">2025</div><div>Founded at VIT Bhopal</div></div>
+      <div class="stat-card stagger-card"><div class="stat-number">100%</div><div>Student-Driven</div></div>
     </div>
   </section>
 
   <section id="team">
     <h2 class="reveal">Meet The Team</h2>
     <div class="team-grid">
-      <!-- Card 1: Hanish -->
       <div class="team-card stagger-card">
         <img src="/images/hanish.png" alt="Hanish Singla" class="team-img" loading="lazy">
         <div class="team-name">Hanish Singla</div>
         <div class="team-role">Team Lead</div>
-        <div class="team-detail">B.Tech CSE (2025–2029) • 2nd Year</div>
+        <div class="team-detail">B.Tech CSE · 2025–2029 · 2nd Year</div>
         <div class="team-detail">VIT Bhopal University</div>
-        <div class="contact-links">
-          <a href="mailto:hanish@vitonomous.com">✉️ Email</a>
-          <a href="https://www.linkedin.com/in/hanish-singla/" target="_blank" rel="noopener">🔗 LinkedIn</a>
-        </div>
+        <div class="contact-links"><a href="mailto:hanish@VITonomous.com">✉️ Email</a><a href="https://www.linkedin.com/in/hanish-singla/" target="_blank">🔗 LinkedIn</a></div>
       </div>
-      <!-- Card 2: Shraddha -->
       <div class="team-card stagger-card">
         <img src="/images/shraddha.png" alt="Shraddha Gupta" class="team-img" loading="lazy">
         <div class="team-name">Shraddha Gupta</div>
-        <div class="team-role">Team Member</div>
-        <div class="team-detail">B.Tech CSE (AI/ML) • 2025–2029 • 2nd Year</div>
+        <div class="team-role">AI/ML Specialist</div>
+        <div class="team-detail">B.Tech CSE (AI/ML) · 2nd Year</div>
         <div class="team-detail">VIT Bhopal University</div>
-        <div class="contact-links">
-          <a href="mailto:Shraddha@vitonomous.com">✉️ Email</a>
-          <a href="https://linkedin.com/in/shraddha-gupta-placeholder" target="_blank" rel="noopener">🔗 LinkedIn</a>
-        </div>
+        <div class="contact-links"><a href="mailto:Shraddha@VITonomous.com">✉️ Email</a><a href="https://linkedin.com/in/shraddha-gupta-placeholder" target="_blank">🔗 LinkedIn</a></div>
       </div>
-      <!-- Card 3: Vaishnavi -->
       <div class="team-card stagger-card">
         <img src="/images/vaishnavi.png" alt="Vaishnavi Sen" class="team-img" loading="lazy">
         <div class="team-name">Vaishnavi Sen</div>
-        <div class="team-role">Team Member</div>
-        <div class="team-detail">B.Tech CSE (Cloud & Automation) • 2nd Year</div>
+        <div class="team-role">Cloud & Automation</div>
+        <div class="team-detail">B.Tech CSE (Cloud & Automation)</div>
         <div class="team-detail">VIT Bhopal University</div>
-        <div class="contact-links">
-          <a href="mailto:Vaishnavi@vitonomous.com">✉️ Email</a>
-          <a href="https://www.linkedin.com/in/vaishnavi-sen-269087345/" target="_blank" rel="noopener">🔗 LinkedIn</a>
-        </div>
+        <div class="contact-links"><a href="mailto:Vaishnavi@VITonomous.com">✉️ Email</a><a href="https://www.linkedin.com/in/vaishnavi-sen-269087345/" target="_blank">🔗 LinkedIn</a></div>
       </div>
-      <!-- Card 4: Abhash -->
       <div class="team-card stagger-card">
         <img src="/images/abhash.png" alt="Abhash Pandey" class="team-img" loading="lazy">
         <div class="team-name">Abhash Pandey</div>
-        <div class="team-role">Team Member</div>
-        <div class="team-detail">B.Tech CSE • 2025–2029 • 2nd Year</div>
+        <div class="team-role">Full-Stack Innovator</div>
+        <div class="team-detail">B.Tech CSE · 2025–2029 · 2nd Year</div>
         <div class="team-detail">VIT Bhopal University</div>
-        <div class="contact-links">
-          <a href="mailto:Abhash@vitonomous.com">✉️ Email</a>
-          <a href="https://linkedin.com/in/abhash-pandey-placeholder" target="_blank" rel="noopener">🔗 LinkedIn</a>
-        </div>
+        <div class="contact-links"><a href="mailto:Abhash@VITonomous.com">✉️ Email</a><a href="https://linkedin.com/in/abhash-pandey-placeholder" target="_blank">🔗 LinkedIn</a></div>
       </div>
     </div>
   </section>
@@ -497,226 +550,157 @@
   <section id="contact">
     <h2 class="reveal">Get In Touch</h2>
     <div class="contact-card reveal">
-      <p style="margin-bottom: 1.2rem; opacity: 0.8;">Let's collaborate and build the future</p>
-      <div class="contact-email" id="copyEmailBtn">contact@vitonomous.com</div>
-      <p style="margin-top: 1.5rem; font-size: 0.85rem;">Click to copy email address</p>
+      <p style="margin-bottom: 1.2rem; opacity: 0.75; font-size: 1.1rem;">Let's build the future — together.</p>
+      <div class="contact-email" id="copyEmailBtn">contact@VITonomous.com</div>
+      <p style="margin-top: 1.5rem; font-size: 0.8rem;">📋 Click to copy email address</p>
     </div>
   </section>
 </main>
 
 <footer>
-  <div>Vitonomous © 2026 — Innovation led by students</div>
-  <div style="margin-top: 0.6rem;"><a href="mailto:contact@vitonomous.com" style="color:#aaa; text-decoration:none;">contact@vitonomous.com</a></div>
+  <div>VITonomous © 2026 — Innovation Without Limits</div>
+  <div style="margin-top: 0.6rem;"><a href="mailto:contact@VITonomous.com" style="color:#aaa; text-decoration:none;">contact@VITonomous.com</a></div>
 </footer>
-<div id="copyToast" class="copy-toast">Email copied to clipboard</div>
+<div id="copyToast" class="copy-toast">✓ Email copied to clipboard</div>
 
 <script>
   (function() {
-    // ---- CINEMATIC INTRO with multi-language morph (Apple style) ----
+    // ——— ULTRA PREMIUM CINEMATIC INTRO — 8 LANGUAGE MORPHING + HIGH-END TRANSITION ———
     const introDiv = document.getElementById('introOverlay');
-    const introTextSpan = document.getElementById('introAnimatedText');
-    const greetings = [
-      "Hello",
-      "Namaste",
-      "Bonjour",
-      "Hola",
-      "Ciao",
-      "こんにちは",
-      "안녕하세요"
-    ];
+    const greetingEl = document.getElementById('greetingText');
+    const greetings = ["Hello", "Namaste", "Bonjour", "Hola", "Ciao", "こんにちは", "안녕하세요", "Hej"];
     let step = 0;
     let morphInterval;
     
-    function animateGreeting(index) {
-      if (!introTextSpan) return;
-      introTextSpan.style.animation = 'none';
-      introTextSpan.offsetHeight; // force reflow
-      introTextSpan.style.animation = 'fadeScaleUp 0.55s cubic-bezier(0.2,0.9,0.4,1.1) forwards';
-      introTextSpan.textContent = greetings[index];
+    function morphGreeting(index) {
+      if (!greetingEl) return;
+      greetingEl.style.animation = 'none';
+      greetingEl.offsetHeight;
+      greetingEl.style.animation = 'introPop 0.55s cubic-bezier(0.2, 0.9, 0.4, 1.2) forwards';
+      greetingEl.textContent = greetings[index];
     }
     
-    if (introDiv && introTextSpan) {
-      // initial Hello
-      introTextSpan.textContent = "Hello";
+    if (introDiv && greetingEl) {
+      greetingEl.textContent = "Hello";
       let idx = 0;
       morphInterval = setInterval(() => {
         idx++;
         if (idx >= greetings.length) {
           clearInterval(morphInterval);
-          // after last greeting, wait then fade out overlay and reveal content
           setTimeout(() => {
             introDiv.classList.add('hide-intro');
             setTimeout(() => {
               introDiv.style.display = 'none';
-            }, 1300);
-            // trigger all scroll reveals for visible elements
-            triggerInitialReveals();
+              document.body.style.overflow = 'auto';
+            }, 1400);
+            triggerAllReveals();
           }, 500);
           return;
         }
-        animateGreeting(idx);
-      }, 450);
+        morphGreeting(idx);
+      }, 480);
     } else {
-      // fallback
       if(introDiv) introDiv.style.display = 'none';
-      triggerInitialReveals();
+      triggerAllReveals();
     }
     
-    function triggerInitialReveals() {
-      // manual check for revealed items in viewport
+    function triggerAllReveals() {
       const reveals = document.querySelectorAll('.reveal, .stagger-card');
       reveals.forEach(el => {
         const rect = el.getBoundingClientRect();
-        if(rect.top < window.innerHeight - 100) {
-          el.classList.add('active');
+        if(rect.top < window.innerHeight - 80) el.classList.add('active');
+        else {
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('active'); });
+          }, { threshold: 0.2 });
+          obs.observe(el);
         }
       });
-      // staggering team cards: intersection observer will handle later
     }
     
-    // ---- Intersection Observer for scroll reveals & staggered animations ----
+    // Intersection Observer refined
     const revealElements = document.querySelectorAll('.reveal');
     const staggerCards = document.querySelectorAll('.stagger-card');
-    
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
-          // if it's a team card, optional extra fine
-          if(entry.target.classList.contains('stagger-card')) {
-            // already active
-          }
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.2, rootMargin: "0px 0px -40px 0px" });
-    
+    }, { threshold: 0.2, rootMargin: "0px 0px -30px 0px" });
     revealElements.forEach(el => observer.observe(el));
     staggerCards.forEach(el => observer.observe(el));
     
-    // extra: parallax effect on hero & mouse move lighting
-    const heroSection = document.querySelector('.hero');
-    document.addEventListener('mousemove', (e) => {
-      const x = (e.clientX / window.innerWidth) * 100;
-      const y = (e.clientY / window.innerHeight) * 100;
-      const glowElements = document.querySelectorAll('.floating-glow');
-      if(glowElements.length) {
-        glowElements[0].style.transform = `translate(${x * 0.02}px, ${y * 0.02}px)`;
-        if(glowElements[1]) glowElements[1].style.transform = `translate(${-x * 0.015}px, ${-y * 0.015}px)`;
-      }
-      // subtle reflection on hero text
-      if(heroSection) {
-        const heroTitle = heroSection.querySelector('h1');
-        if(heroTitle) {
-          const moveX = (e.clientX / window.innerWidth) * 10;
-          const moveY = (e.clientY / window.innerHeight) * 8;
-          heroTitle.style.textShadow = `${moveX * 0.2}px ${moveY * 0.2}px 15px rgba(255,255,255,0.1)`;
-        }
-      }
-    });
-    
-    // navbar shrink on scroll
+    // navbar shrink + hero parallax
     const navbar = document.getElementById('navbar');
+    const hero = document.querySelector('.hero');
     window.addEventListener('scroll', () => {
-      if(window.scrollY > 40) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-      
-      // parallax hero background subtle
-      const scrollY = window.scrollY;
-      const hero = document.querySelector('.hero');
+      if(window.scrollY > 35) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
       if(hero) {
-        hero.style.transform = `translateY(${scrollY * 0.2}px)`;
-        hero.style.opacity = 1 - scrollY * 0.002;
+        hero.style.transform = `translateY(${window.scrollY * 0.15}px)`;
+        hero.style.opacity = 1 - (window.scrollY * 0.0015);
       }
     });
     
-    // smooth navigation with offset for fixed header
-    const navLinks = document.querySelectorAll('.nav-links a');
-    navLinks.forEach(link => {
+    // smooth nav anchor
+    document.querySelectorAll('.nav-links a').forEach(link => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
         const targetId = link.getAttribute('href').substring(1);
-        const targetElement = document.getElementById(targetId);
-        if(targetElement) {
-          const offset = 80;
-          const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
-          window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
+        const target = document.getElementById(targetId);
+        if(target) {
+          const offset = 85;
+          window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
         }
       });
     });
     
-    // copy to clipboard for email
+    // copy to clipboard
     const copyBtn = document.getElementById('copyEmailBtn');
     const toast = document.getElementById('copyToast');
     if(copyBtn) {
       copyBtn.addEventListener('click', () => {
-        const email = "contact@vitonomous.com";
-        navigator.clipboard.writeText(email).then(() => {
+        navigator.clipboard.writeText("contact@VITonomous.com").then(() => {
           toast.style.opacity = '1';
-          setTimeout(() => {
-            toast.style.opacity = '0';
-          }, 1800);
-        }).catch(() => {
-          alert('manual copy: ' + email);
+          setTimeout(() => toast.style.opacity = '0', 1800);
         });
       });
     }
     
-    // additional tilt effect for team cards (3D smooth tilt)
-    const cards = document.querySelectorAll('.team-card');
-    cards.forEach(card => {
+    // 3D tilt for team cards (premium)
+    document.querySelectorAll('.team-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
-        const xAxis = (e.clientX - rect.left - rect.width/2) / 25;
-        const yAxis = (e.clientY - rect.top - rect.height/2) / 25;
-        card.style.transform = `perspective(1000px) rotateY(${xAxis}deg) rotateX(${-yAxis}deg) translateY(-8px)`;
+        const x = (e.clientX - rect.left - rect.width/2) / 22;
+        const y = (e.clientY - rect.top - rect.height/2) / 22;
+        card.style.transform = `perspective(1200px) rotateY(${x}deg) rotateX(${-y}deg) translateY(-12px)`;
       });
       card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+        card.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg) translateY(0px)';
       });
     });
     
-    // lazy images already via loading=lazy + ensure intersection observer re-check after intro disappear
+    // floating dynamic orbs based on mouse
+    const orbs = document.querySelectorAll('.floating-orb');
+    document.addEventListener('mousemove', (e) => {
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      orbs.forEach((orb, i) => {
+        const moveX = (x - 0.5) * (i + 1) * 20;
+        const moveY = (y - 0.5) * (i + 1) * 15;
+        orb.style.transform = `translate(${moveX}px, ${moveY}px)`;
+      });
+    });
+    
     window.addEventListener('load', () => {
-      // re-run observer for elements that may have been hidden during intro
-      const allHidden = document.querySelectorAll('.reveal:not(.active), .stagger-card:not(.active)');
-      allHidden.forEach(el => {
+      document.querySelectorAll('.reveal:not(.active), .stagger-card:not(.active)').forEach(el => {
         const rect = el.getBoundingClientRect();
-        if(rect.top < window.innerHeight - 50) {
-          el.classList.add('active');
-        } else {
-          observer.observe(el);
-        }
+        if(rect.top < window.innerHeight - 60) el.classList.add('active');
       });
-      // manual adjust scroll indicator visibility
-      const scrollInd = document.querySelector('.scroll-indicator');
-      if(scrollInd) {
-        window.addEventListener('scroll', () => {
-          if(window.scrollY > 150) scrollInd.style.opacity = '0';
-          else scrollInd.style.opacity = '0.6';
-        });
-      }
-      // prevent overshoot on hero transform
-      const hero = document.querySelector('.hero');
-      if(hero) hero.style.willChange = 'transform';
     });
-    
-    // floating glow layer animation speed
-    let mouseX = 0, mouseY = 0;
-    document.body.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
-    
-    // performance friendly
-    if ('IntersectionObserver' in window === false) {
-      document.querySelectorAll('.reveal, .stagger-card').forEach(el => el.classList.add('active'));
-    }
   })();
 </script>
-<!-- Vercel config for SPA routing -->
 </body>
 </html>
