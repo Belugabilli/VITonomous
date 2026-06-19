@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- SEO -->
-  <title>Our Team — VITonomous · VIT Bhopal University</title>
+  <title>Our Team — VITonomous</title>
   <meta name="description" content="Meet the VITonomous team — Hanish Singla, Shraddha Gupta, Vaishnavi Sen, and Abhash Pandey. Second-year B.Tech CSE students at VIT Bhopal University building autonomous systems." />
   <meta name="keywords" content="VITonomous team, Hanish Singla, Shraddha Gupta, Vaishnavi Sen, Abhash Pandey, VIT Bhopal, robotics team members" />
   <meta name="author" content="VITonomous Team" />
@@ -45,12 +45,22 @@
 
   <style>
     /* ── Team-page specific ── */
-    .team-page-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 24px;
-      margin-top: 64px;
-    }
+      .team-page-grid {
+        display: grid;
+        grid-template-columns: 1fr; /* Single column on mobile */
+        gap: 24px;
+        margin-top: 64px;
+      }
+
+      @media (min-width: 768px) {
+        .team-page-grid {
+          grid-template-columns: repeat(3, 1fr); /* 3 equal columns on desktop */
+        }
+        
+        .team-card-lead {
+          grid-column: 1 / -1; /* Hanish takes full width */
+        }
+      }
 
     /* Larger card for lead */
     .team-card-lead {
@@ -183,8 +193,8 @@
 
       <ul class="nav-links" role="list">
         <li><a href="index.html"  >Home</a></li>
-        <li><a href="events.html" >Events Attended</a></li>
         <li><a href="team.html"   class="active" aria-current="page">Team</a></li>
+        <li><a href="events.html" >Events Attended</a></li>
       </ul>
 
       <a href="contact.html" class="nav-cta">Contact Us</a>
@@ -229,246 +239,140 @@
           </div>
           <div class="spec-pill">
             <span class="dot" style="background:var(--clr-gold);box-shadow:0 0 10px rgba(192,132,252,0.8)"></span>
-            Cloud &amp; Automation
+            Cloud Computing &amp; Automation
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── TEAM CARDS ── -->
-    <section aria-labelledby="team-cards-heading" style="padding-top:0;">
-      <div class="section-inner">
-        <h2 class="sr-only" id="team-cards-heading">Team Members</h2>
+<!-- ── TEAM CARDS ── -->
+<section aria-labelledby="team-cards-heading" style="padding-top:0;">
+  <div class="section-inner">
+    <h2 class="sr-only" id="team-cards-heading">Team Members</h2>
 
-        <div class="team-page-grid">
+    <div class="team-page-grid">
 
-          <!-- Hanish Singla — Team Lead (wide card) -->
-          <article class="team-card team-card-lead reveal" aria-label="Hanish Singla, Team Lead">
-            <div class="team-avatar-wrap" aria-hidden="true">
-              <div class="team-avatar-bg"></div>
-              <div class="team-avatar-bg-mask"></div>
-              <img
-                src="images/team/hanish.png"
-                alt="Hanish Singla, Team Lead of VITonomous"
-                class="team-avatar"
-                width="120" height="120"
-                loading="lazy"
-                onerror="this.style.display='none';this.parentNode.querySelector('.avatar-fallback').style.display='flex';"
-              />
-              <div class="avatar-fallback"
-                style="display:none;position:relative;z-index:1;width:120px;height:120px;
-                       border-radius:50%;background:linear-gradient(135deg,var(--clr-accent),var(--clr-gold));
-                       align-items:center;justify-content:center;font-size:2.5rem;font-weight:700;color:white;font-family:var(--ff-display);">
-                H
-              </div>
-            </div>
-
-            <div>
-              <div class="lead-badge">Team Lead</div>
-              <h3 class="team-name">Hanish Singla</h3>
-              <div class="team-info">
-                <div class="team-info-row">
-                  <span>🎓</span>
-                  <span>B.Tech CSE &nbsp;·&nbsp; <span class="badge">2025–2029</span></span>
-                </div>
-                <div class="team-info-row">
-                  <span>🏫</span>
-                  <span>2nd Year &nbsp;·&nbsp; VIT Bhopal University</span>
-                </div>
-                <div class="team-info-row">
-                  <span>⚡</span>
-                  <span>Autonomous Systems &amp; Team Strategy</span>
-                </div>
-              </div>
-              <div class="skill-tags">
-                <span class="skill-tag">Leadership</span>
-                <span class="skill-tag">Robotics</span>
-                <span class="skill-tag">C++</span>
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">Autonomous Systems</span>
-                <span class="skill-tag">Project Management</span>
-              </div>
-              <div class="team-links" style="margin-top:20px;">
-                <a href="mailto:contact@vitonomous.com" class="team-link-btn" aria-label="Email Hanish Singla">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                  Email
-                </a>
-                <a href="https://linkedin.com" class="team-link-btn" target="_blank" rel="noopener noreferrer" aria-label="Hanish Singla on LinkedIn">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-                  LinkedIn
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Shraddha Gupta -->
-          <article class="team-card reveal reveal-delay-1" aria-label="Shraddha Gupta, Team Member">
-            <div class="team-avatar-wrap" aria-hidden="true">
-              <div class="team-avatar-bg"></div>
-              <div class="team-avatar-bg-mask"></div>
-              <img
-                src="images/team/shraddha.png"
-                alt="Shraddha Gupta, Team Member of VITonomous"
-                class="team-avatar"
-                width="88" height="88"
-                loading="lazy"
-                onerror="this.style.display='none';this.parentNode.querySelector('.avatar-fallback').style.display='flex';"
-              />
-              <div class="avatar-fallback"
-                style="display:none;position:relative;z-index:1;width:88px;height:88px;
-                       border-radius:50%;background:linear-gradient(135deg,#0891b2,var(--clr-gold));
-                       align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:white;font-family:var(--ff-display);">
-                S
-              </div>
-            </div>
-
-            <div class="team-role">Team Member</div>
-            <h3 class="team-name">Shraddha Gupta</h3>
-            <div class="team-info">
-              <div class="team-info-row">
-                <span>🎓</span>
-                <span>B.Tech CSE <span class="badge">AI &amp; ML</span></span>
-              </div>
-              <div class="team-info-row">
-                <span>📅</span>
-                <span>2025–2029 &nbsp;·&nbsp; 2nd Year</span>
-              </div>
-              <div class="team-info-row">
-                <span>🏫</span>
-                <span>VIT Bhopal University</span>
-              </div>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Machine Learning</span>
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">Neural Networks</span>
-              <span class="skill-tag">Data Science</span>
-            </div>
-            <div class="team-links">
-              <a href="mailto:contact@vitonomous.com" class="team-link-btn" aria-label="Email Shraddha Gupta">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                Email
-              </a>
-              <a href="https://linkedin.com" class="team-link-btn" target="_blank" rel="noopener noreferrer" aria-label="Shraddha Gupta on LinkedIn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-                LinkedIn
-              </a>
-            </div>
-          </article>
-
-          <!-- Vaishnavi Sen -->
-          <article class="team-card reveal reveal-delay-2" aria-label="Vaishnavi Sen, Team Member">
-            <div class="team-avatar-wrap" aria-hidden="true">
-              <div class="team-avatar-bg" style="background:conic-gradient(var(--clr-accent3),var(--clr-gold),var(--clr-accent),var(--clr-accent3));"></div>
-              <div class="team-avatar-bg-mask"></div>
-              <img
-                src="images/team/vaishnavi.png"
-                alt="Vaishnavi Sen, Team Member of VITonomous"
-                class="team-avatar"
-                width="88" height="88"
-                loading="lazy"
-                onerror="this.style.display='none';this.parentNode.querySelector('.avatar-fallback').style.display='flex';"
-              />
-              <div class="avatar-fallback"
-                style="display:none;position:relative;z-index:1;width:88px;height:88px;
-                       border-radius:50%;background:linear-gradient(135deg,#7c3aed,#06b6d4);
-                       align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:white;font-family:var(--ff-display);">
-                V
-              </div>
-            </div>
-
-            <div class="team-role">Team Member</div>
-            <h3 class="team-name">Vaishnavi Sen</h3>
-            <div class="team-info">
-              <div class="team-info-row">
-                <span>🎓</span>
-                <span>B.Tech CSE <span class="badge">Cloud &amp; Auto</span></span>
-              </div>
-              <div class="team-info-row">
-                <span>📅</span>
-                <span>2025–2029 &nbsp;·&nbsp; 2nd Year</span>
-              </div>
-              <div class="team-info-row">
-                <span>🏫</span>
-                <span>VIT Bhopal University</span>
-              </div>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Cloud Infra</span>
-              <span class="skill-tag">DevOps</span>
-              <span class="skill-tag">Automation</span>
-              <span class="skill-tag">AWS</span>
-            </div>
-            <div class="team-links">
-              <a href="mailto:contact@vitonomous.com" class="team-link-btn" aria-label="Email Vaishnavi Sen">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                Email
-              </a>
-              <a href="https://linkedin.com" class="team-link-btn" target="_blank" rel="noopener noreferrer" aria-label="Vaishnavi Sen on LinkedIn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-                LinkedIn
-              </a>
-            </div>
-          </article>
-
-          <!-- Abhash Pandey -->
-          <article class="team-card reveal reveal-delay-3" aria-label="Abhash Pandey, Team Member">
-            <div class="team-avatar-wrap" aria-hidden="true">
-              <div class="team-avatar-bg" style="background:conic-gradient(#059669,var(--clr-gold),var(--clr-accent),#059669);"></div>
-              <div class="team-avatar-bg-mask"></div>
-              <img
-                src="images/team/abhash.png"
-                alt="Abhash Pandey, Team Member of VITonomous"
-                class="team-avatar"
-                width="88" height="88"
-                loading="lazy"
-                onerror="this.style.display='none';this.parentNode.querySelector('.avatar-fallback').style.display='flex';"
-              />
-              <div class="avatar-fallback"
-                style="display:none;position:relative;z-index:1;width:88px;height:88px;
-                       border-radius:50%;background:linear-gradient(135deg,#059669,var(--clr-accent));
-                       align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:white;font-family:var(--ff-display);">
-                A
-              </div>
-            </div>
-
-            <div class="team-role">Team Member</div>
-            <h3 class="team-name">Abhash Pandey</h3>
-            <div class="team-info">
-              <div class="team-info-row">
-                <span>🎓</span>
-                <span>B.Tech CSE</span>
-              </div>
-              <div class="team-info-row">
-                <span>📅</span>
-                <span>2025–2029 &nbsp;·&nbsp; 2nd Year</span>
-              </div>
-              <div class="team-info-row">
-                <span>🏫</span>
-                <span>VIT Bhopal University</span>
-              </div>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">C++</span>
-              <span class="skill-tag">Embedded</span>
-              <span class="skill-tag">IoT</span>
-              <span class="skill-tag">Systems Design</span>
-            </div>
-            <div class="team-links">
-              <a href="mailto:contact@vitonomous.com" class="team-link-btn" aria-label="Email Abhash Pandey">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                Email
-              </a>
-              <a href="https://linkedin.com" class="team-link-btn" target="_blank" rel="noopener noreferrer" aria-label="Abhash Pandey on LinkedIn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-                LinkedIn
-              </a>
-            </div>
-          </article>
-
+      <!-- Hanish Singla -->
+      <article class="team-card team-card-lead reveal" aria-label="Hanish Singla, Team Lead">
+        <div class="team-avatar-wrap" aria-hidden="true">
+          <div class="team-avatar-bg"></div>
+          <div class="team-avatar-bg-mask"></div>
+          <img src="images/team/hanish.png" alt="Hanish Singla" class="team-avatar" width="120" height="120" loading="lazy" />
         </div>
-      </div>
-    </section>
+
+        <div>
+          <div class="lead-badge">Team Lead</div>
+          <h3 class="team-name">Hanish Singla</h3>
+
+          <div class="team-info">
+            <div class="team-info-row"><span>🎓</span><span>B.Tech CSE <span class="badge">2025-2029</span></span></div>
+            <div class="team-info-row"><span>🏫</span><span>2nd Year · VIT Bhopal University</span></div>
+            <div class="team-info-row"><span>⚡</span><span>Autonomous Systems &amp; Team Strategy</span></div>
+          </div>
+
+          <div class="skill-tags">
+            <span class="skill-tag">Leadership</span>
+            <span class="skill-tag">Robotics</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">C++</span>
+          </div>
+
+          <div class="team-links" style="margin-top:20px;">
+            <a href="mailto:Hanish@vitonomous.com" class="team-link-btn" aria-label="Email Hanish Singla">Email</a>
+            <a href="https://www.linkedin.com/in/hanish-singla/" class="team-link-btn" target="_blank" rel="noopener noreferrer" aria-label="Hanish Singla on LinkedIn">LinkedIn</a>
+          </div>
+        </div>
+      </article>
+
+<!-- Shraddha Gupta -->
+<article class="team-card reveal reveal-delay-1" aria-label="Shraddha Gupta, Team Member">
+  <div class="team-avatar-wrap" aria-hidden="true">
+    <div class="team-avatar-bg"></div>
+    <div class="team-avatar-bg-mask"></div>
+    <img src="images/team/shraddha.png" alt="Shraddha Gupta" class="team-avatar" width="88" height="88" loading="lazy" />
+  </div>
+
+  <div class="team-role">AI & ML</div>
+  <h3 class="team-name">Shraddha Gupta</h3>
+  <div class="team-info">
+    <div class="team-info-row"><span>🎓</span><span>B.Tech CSE <span class="badge">AI &amp; ML</span></span></div>
+    <div class="team-info-row"><span>📅</span><span>2025-2029 · 2nd Year</span></div>
+    <div class="team-info-row"><span>🏫</span><span>VIT Bhopal University</span></div>
+  </div>
+
+  <div class="skill-tags">
+    <span class="skill-tag">Machine Learning</span>
+    <span class="skill-tag">Python</span>
+    <span class="skill-tag">Data Science</span>
+  </div>
+
+  <div class="team-links">
+    <a href="mailto:Shraddha@vitonomous.com" class="team-link-btn">Email</a>
+    <a href="https://www.linkedin.com/in/shraddha-gupta-51006b3b0/" class="team-link-btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</article>
+
+<!-- Vaishnavi Sen -->
+<article class="team-card reveal reveal-delay-2" aria-label="Vaishnavi Sen, Team Member">
+  <div class="team-avatar-wrap" aria-hidden="true">
+    <div class="team-avatar-bg"></div>
+    <div class="team-avatar-bg-mask"></div>
+    <img src="images/team/vaishnavi.png" alt="Vaishnavi Sen" class="team-avatar" width="88" height="88" loading="lazy" />
+  </div>
+
+  <div class="team-role">Cloud & Automation</div>
+  <h3 class="team-name">Vaishnavi Sen</h3>
+  
+  <div class="team-info">
+    <div class="team-info-row"><span>🎓</span><span>B.Tech CSE <span class="badge">Cloud &amp; Auto</span></span></div>
+    <div class="team-info-row"><span>📅</span><span>2025-2029 · 2nd Year</span></div>
+    <div class="team-info-row"><span>🏫</span><span>VIT Bhopal University</span></div>
+  </div>
+
+  <div class="skill-tags">
+    <span class="skill-tag">Cloud Infra</span>
+    <span class="skill-tag">DevOps</span>
+    <span class="skill-tag">Automation</span>
+  </div>
+
+  <div class="team-links">
+    <a href="mailto:Vaishnavi@vitonomous.com" class="team-link-btn">Email</a>
+    <a href="https://www.linkedin.com/in/vaishnavi-sen-269087345/" class="team-link-btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</article>
+
+<!-- Abhash Kumar -->
+<article class="team-card reveal reveal-delay-3" aria-label="Abhash Kumar, Team Member">
+  <div class="team-avatar-wrap" aria-hidden="true">
+    <div class="team-avatar-bg"></div>
+    <div class="team-avatar-bg-mask"></div>
+    <img src="images/team/abhash.png" alt="Abhash Kumar" class="team-avatar" width="88" height="88" loading="lazy" />
+  </div>
+
+  <div class="team-role">Systems & Hardware</div>
+  <h3 class="team-name">Abhash Kumar</h3>
+  
+  <div class="team-info">
+    <div class="team-info-row"><span>🎓</span><span>B.Tech CSE</span></div>
+    <div class="team-info-row"><span>📅</span><span>2025-2029 · 2nd Year</span></div>
+    <div class="team-info-row"><span>🏫</span><span>VIT Bhopal University</span></div>
+  </div>
+
+  <div class="skill-tags">
+    <span class="skill-tag">C++</span>
+    <span class="skill-tag">Embedded</span>
+    <span class="skill-tag">IoT</span>
+  </div>
+
+  <div class="team-links">
+    <a href="mailto:Abhash@vitonomous.com" class="team-link-btn">Email</a>
+    <a href="https://www.linkedin.com/in/abhash-kumar-4b2ba3413/" class="team-link-btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</article>
+
+    </div>
+  </div>
+</section>
 
     <div class="divider"></div>
 
@@ -506,22 +410,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ── CTA ── -->
-    <section style="padding-bottom:80px;">
-      <div class="section-inner text-center">
-        <h2 class="section-title reveal gradient-text">Want to Work Together?</h2>
-        <p class="section-desc reveal reveal-delay-1" style="margin:0 auto 32px;">
-          Reach out for collaborations, sponsorships, or just to say hello.
-        </p>
-        <a href="contact.html" class="hero-cta reveal reveal-delay-2"
-           style="display:inline-flex;text-decoration:none;">
-          <span>Get in Touch</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px;" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </section>
-  </main>
 
   <!-- ── FOOTER ── -->
   <footer role="contentinfo">

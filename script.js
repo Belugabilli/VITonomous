@@ -12,6 +12,7 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 /* =====================================================
    1. NAVBAR — scroll shrink + mobile toggle
    ===================================================== */
+/* ── NAVBAR — scroll shrink + mobile toggle ── */
 (function initNavbar() {
   const wrap = $('.navbar-wrap');
   const toggle = $('.nav-toggle');
@@ -42,8 +43,11 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
         spans[0].style.transform = 'translateY(7px) rotate(45deg)';
         spans[1].style.opacity   = '0';
         spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+        // Overflow hide on body to prevent scroll
+        document.body.style.overflow = 'hidden';
       } else {
         spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+        document.body.style.overflow = '';
       }
     });
 
@@ -52,6 +56,7 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
       mobile.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
       $$('span', toggle).forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+      document.body.style.overflow = '';
     }));
   }
 })();
@@ -189,7 +194,7 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
   const phrases = [
     'Building Tomorrow\'s Autonomous Systems.',
-    'VIT Bhopal\'s Innovation Hub.',
+    'VIT Bhopal\'s Students.',
     'Where Engineering Meets Ambition.',
     'Competing. Creating. Conquering.'
   ];
