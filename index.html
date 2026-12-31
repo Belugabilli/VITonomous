@@ -3,156 +3,267 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
 
   <!-- SEO -->
-  <title>VITonomous — Team from VIT Bhopal University</title>
-  <meta name="description" content="VITonomous is VIT Bhopal University's premier autonomous systems team competing at national and international robotics, AI, and engineering events." />
-  <meta name="keywords" content="VITonomous, VIT Bhopal, autonomous systems, robotics team, AI, engineering, competition" />
+  <title>VITonomous — Autonomous Systems Team at VIT Bhopal University</title>
+  <meta name="description" content="VITonomous is a student-led autonomous systems, AI, and robotics engineering team at VIT Bhopal University (2025–2029 cohort) competing at national and international technical events." />
+  <meta name="keywords" content="VITonomous, VIT Bhopal University, autonomous systems, robotics team, AI, machine learning, cloud automation, engineering competitions India" />
   <meta name="author" content="VITonomous Team" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://vitonomous.com/" />
   <meta name="google-site-verification" content="josJ6bWVGx_1IUhay6pe-Zyhu8jxFcnOixN8ql_Ph2A" />
 
   <!-- Open Graph -->
   <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="VITonomous" />
+  <meta property="og:locale"      content="en_IN" />
   <meta property="og:url"         content="https://vitonomous.com/" />
   <meta property="og:title"       content="VITonomous — Autonomous Systems Team" />
-  <meta property="og:description" content="VIT Bhopal's premier autonomous systems team pushing boundaries in robotics, AI, and engineering." />
-  <meta property="og:image"       content="images/logo.png" />
+  <meta property="og:description" content="Student-led autonomous systems, AI, and robotics team at VIT Bhopal University." />
+  <meta property="og:image"       content="https://vitonomous.com/images/logo.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="VITonomous — Autonomous Systems Team" />
-  <meta name="twitter:description" content="VIT Bhopal's premier autonomous systems team." />
-  <meta name="twitter:image"       content="images/logo.png" />
+  <meta name="twitter:description" content="Student-led autonomous systems, AI, and robotics team at VIT Bhopal University." />
+  <meta name="twitter:image"       content="https://vitonomous.com/images/logo.png" />
 
   <!-- Schema.org -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "VITonomous",
-    "url": "https://vitonomous.com",
-    "logo": "https://vitonomous.com/images/logo.png",
-    "description": "VIT Bhopal University's premier autonomous systems and robotics team.",
-    "email": "contact@vitonomous.com",
-    "telephone": "+91-93110-46300",
-    "memberOf": {
-      "@type": "EducationalOrganization",
-      "name": "VIT Bhopal University"
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "VITonomous",
+        "url": "https://vitonomous.com/"
+      },
+      {
+        "@type": "Organization",
+        "name": "VITonomous",
+        "url": "https://vitonomous.com",
+        "logo": "https://vitonomous.com/images/logo.png",
+        "description": "VIT Bhopal University's student-led autonomous systems and robotics engineering team.",
+        "email": "contact@vitonomous.com",
+        "telephone": "+91-93110-46300",
+        "foundingDate": "2026",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhopal",
+          "addressRegion": "Madhya Pradesh",
+          "addressCountry": "IN"
+        },
+        "memberOf": {
+          "@type": "EducationalOrganization",
+          "name": "VIT Bhopal University"
+        }
+      }
+    ]
   }
   </script>
 
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
 
   <style>
-    /* ── Spotlight overlay on hero ── */
-    .hero {
-      --spot-x: 50%; --spot-y: 50%;
-    }
+    /* ── Subtle cursor spotlight on hero ── */
+    .hero { --spot-x: 50%; --spot-y: 50%; }
     .hero-spotlight {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: radial-gradient(ellipse 500px 400px at var(--spot-x) var(--spot-y),
-        rgba(168,85,247,0.08) 0%, transparent 70%);
-      transition: background 0.1s;
+      background: radial-gradient(ellipse 480px 360px at var(--spot-x) var(--spot-y),
+        rgba(124,58,237,0.08) 0%, transparent 72%);
     }
 
     /* ── About section layout ── */
     .about-split {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 72px;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 64px;
       align-items: center;
     }
-    @media (max-width: 768px) { .about-split { grid-template-columns: 1fr; } }
 
-    .about-visual {
-      position: relative;
-      aspect-ratio: 1;
-      max-width: 440px;
+    @media (max-width: 860px) {
+      .about-split { grid-template-columns: 1fr; gap: 40px; }
     }
 
-    .about-ring {
-      position: absolute; inset: 0;
-      border-radius: 50%;
-      border: 1px dashed rgba(124,58,237,0.3);
-      animation: rotateSlow 20s linear infinite;
-    }
-    .about-ring:nth-child(2) {
-      inset: 15%; border-color: rgba(6,182,212,0.2);
-      animation: rotateReverse 14s linear infinite;
-    }
-
-    .about-center-blob {
-      position: absolute; inset: 25%;
-      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-      background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(6,182,212,0.2));
-      animation: morphShape 8s ease-in-out infinite;
-      filter: blur(4px);
-    }
-
-    .about-orbit-dot {
-      position: absolute; width: 12px; height: 12px;
-      border-radius: 50%; background: var(--clr-accent);
-      top: 50%; left: 50%;
-      box-shadow: 0 0 16px rgba(124,58,237,0.8);
-      animation: orbit 6s linear infinite;
-    }
-    .about-orbit-dot:nth-child(4) {
-      background: var(--clr-accent3);
-      box-shadow: 0 0 16px rgba(6,182,212,0.8);
-      animation-duration: 9s; animation-delay: -3s;
-    }
-
-    .about-label-chip {
-      position: absolute;
+    /* Clean engineering spec panel instead of generic spinning orb */
+    .spec-panel {
       background: var(--clr-card);
       border: 1px solid var(--clr-border);
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-size: 0.78rem; font-weight: 600;
-      display: flex; align-items: center; gap: 8px;
-      animation: floatUp 4s ease-in-out infinite;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
     }
-    .about-label-chip .chip-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--clr-accent);
-      animation: pulseGlow 2s ease-in-out infinite;
+
+    .spec-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--clr-border);
+      background: rgba(255,255,255,0.02);
     }
-    .chip-1 { bottom: 8%; left: -4%; animation-delay: 0s; }
-    .chip-2 { top: 12%;  right: -4%; animation-delay: -1.5s; }
-    .chip-3 { top: 50%;  left: -8%; animation-delay: -3s; }
+
+    .spec-panel-title {
+      font-family: var(--ff-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--clr-white);
+      letter-spacing: -0.01em;
+    }
+
+    .spec-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #86efac;
+    }
+
+    .spec-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 16px;
+      padding: 15px 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      align-items: baseline;
+    }
+
+    .spec-row:last-child { border-bottom: none; }
+
+    .spec-key {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clr-muted);
+    }
+
+    .spec-val {
+      font-size: 0.9rem;
+      color: #e4e4e7;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 480px) {
+      .spec-row { grid-template-columns: 1fr; gap: 4px; padding: 13px 18px; }
+    }
 
     /* ── Mission strip ── */
     .mission-strip {
-      background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(6,182,212,0.08));
-      border: 1px solid rgba(124,58,237,0.2);
-      border-radius: 24px;
-      padding: 48px 56px;
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: 18px;
+      padding: 36px 24px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 40px;
-      animation: borderPulse 4s ease-in-out infinite;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
     }
-    @media (max-width: 520px) { .mission-strip { padding: 32px 24px; } }
 
-    .mission-item { display: flex; flex-direction: column; gap: 8px; }
-    .mission-num {
-      font-family: var(--ff-display); font-size: 2.8rem; font-weight: 700;
-      line-height: 1;
-      background: linear-gradient(135deg, var(--clr-accent), var(--clr-gold));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    .mission-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-right: 1px solid rgba(255,255,255,0.07);
     }
-    .mission-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: var(--clr-muted); text-transform: uppercase; }
+
+    .mission-item:last-child { border-right: none; }
+
+    .mission-num {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .mission-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--clr-muted);
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 768px) {
+      .mission-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 20px 12px;
+      }
+
+      .mission-item {
+        padding: 20px 12px;
+        border-right: none;
+      }
+
+      .mission-item:nth-child(odd) {
+        border-right: 1px solid rgba(255,255,255,0.07);
+      }
+
+      .mission-item:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+      }
+    }
+
+    /* ── Bottom CTA banner ── */
+    .cta-panel {
+      background:
+        radial-gradient(ellipse 65% 100% at 50% 0%, rgba(124,58,237,0.14), transparent 72%),
+        var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: 20px;
+      padding: 56px 32px;
+      text-align: center;
+    }
+
+    .cta-panel-title {
+      font-family: var(--ff-display);
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .cta-panel-desc {
+      font-size: 0.98rem;
+      color: var(--clr-text-dim);
+      max-width: 500px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 520px) {
+      .cta-panel { padding: 40px 22px; }
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- Animated background -->
   <div class="bg-mesh" aria-hidden="true"></div>
   <div class="bg-grid"  aria-hidden="true"></div>
 
@@ -195,121 +306,114 @@
     <section class="hero" aria-label="Hero section">
       <div class="hero-bg-img" aria-hidden="true"></div>
 
-      <!-- Animated canvas -->
       <canvas id="particle-canvas" aria-hidden="true"
         style="position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;"></canvas>
 
-      <!-- Spotlight -->
       <div class="hero-spotlight" aria-hidden="true"></div>
-
-      <!-- Blobs -->
       <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
       <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
-      <div class="hero-blob hero-blob-3" aria-hidden="true"></div>
 
-      <!-- Dot grids -->
-      <div class="dot-grid dot-tl" aria-hidden="true">
-        <span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-      </div>
-      <div class="dot-grid dot-br" aria-hidden="true">
-        <span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-      </div>
-
-      <!-- Lines decor -->
-      <div class="lines-decor" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-      </div>
-
-      <!-- Hero content -->
-      <div class="hero-content" style="position:relative;z-index:10;">
-        <div class="hero-eyebrow">VIT Bhopal University · 2025–2029 Batch Students</div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">VIT Bhopal University · 2025–2029 Batch</div>
 
         <h1 class="hero-title">VITonomous</h1>
 
         <p class="hero-sub">
           <span id="hero-cycle-text" aria-live="polite"></span>
-          <span style="display:inline-block;width:2px;height:1.1em;background:var(--clr-gold);vertical-align:text-bottom;animation:pulseGlow 1s ease-in-out infinite;margin-left:2px;" aria-hidden="true"></span>
+          <span style="display:inline-block;width:2px;height:1.05em;background:#a78bfa;vertical-align:text-bottom;margin-left:2px;opacity:0.85;" aria-hidden="true"></span>
         </p>
 
-        <a href="#about" class="hero-cta" aria-label="Discover more about VITonomous">
-          <span>Discover More</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
+        <div class="hero-cta-group">
+          <a href="#about" class="hero-cta" aria-label="Discover more about VITonomous">
+            <span>About the Team</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="team.html" class="hero-cta-ghost">
+            <span>Meet the Engineers</span>
+          </a>
+        </div>
 
         <div class="hero-stats" aria-label="Team statistics">
           <div class="stat-item">
-            <span class="stat-num" data-count="4" data-suffix="" aria-label="4 plus team members">0+</span>
-            <span class="stat-label">Members</span>
+            <span class="stat-num" data-count="4" data-suffix="">4</span>
+            <span class="stat-label">Core Members</span>
           </div>
           <div class="stat-item">
-            <span class="stat-num" data-count="3" data-suffix="+" aria-label="3 plus events">0+</span>
+            <span class="stat-num" data-count="3" data-suffix="+">3+</span>
             <span class="stat-label">Events</span>
           </div>
           <div class="stat-item">
-            <span class="stat-num" data-count="2026" data-suffix="" aria-label="Founded 2026">2026</span>
+            <span class="stat-num" data-count="2026" data-suffix="">2026</span>
             <span class="stat-label">Founded</span>
           </div>
         </div>
       </div>
 
-      <!-- Scroll hint -->
       <div class="scroll-hint" aria-hidden="true">
         <div class="scroll-hint-line"></div>
         <span>Scroll</span>
       </div>
     </section>
 
-    <!-- ── ABOUT / FEATURES ── -->
+    <!-- ── ABOUT ── -->
     <section id="about" aria-labelledby="about-heading">
       <div class="section-inner">
         <div class="about-split">
 
-          <!-- Visual side -->
-          <div class="about-visual reveal" aria-hidden="true">
-            <div class="about-ring"></div>
-            <div class="about-ring"></div>
-            <div class="about-center-blob"></div>
-            <div class="about-orbit-dot"></div>
-            <div class="about-orbit-dot"></div>
-
-            <!-- Floating chips -->
-            <div class="about-label-chip chip-1">
-              <span class="chip-dot"></span>
-              <span>Autonomous Systems</span>
+          <!-- Engineering overview spec card -->
+          <div class="spec-panel reveal" aria-label="VITonomous team overview">
+            <div class="spec-panel-head">
+              <span class="spec-panel-title">Team Overview</span>
+              <span class="spec-status">Active</span>
             </div>
-            <div class="about-label-chip chip-2">
-              <span class="chip-dot" style="background:var(--clr-accent3)"></span>
-              <span>AI · ML</span>
-            </div>
-            <div class="about-label-chip chip-3">
-              <span class="chip-dot" style="background:var(--clr-gold)"></span>
-              <span>VIT Bhopal</span>
+            <div class="spec-list">
+              <div class="spec-row">
+                <span class="spec-key">Institution</span>
+                <span class="spec-val">VIT Bhopal University, Madhya Pradesh</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Cohort</span>
+                <span class="spec-val">B.Tech CSE · 2025–2029 (2nd Year)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Focus Areas</span>
+                <span class="spec-val">Autonomous Systems, Applied AI/ML, Embedded &amp; Cloud Automation</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Team Size</span>
+                <span class="spec-val">4 core student engineers</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Contact</span>
+                <span class="spec-val"><a href="mailto:contact@vitonomous.com" style="color:#c4b5fd;">contact@vitonomous.com</a></span>
+              </div>
             </div>
           </div>
 
-          <!-- Text side -->
+          <!-- Narrative side -->
           <div>
             <div class="section-label reveal">Who We Are</div>
             <h2 class="section-title reveal reveal-delay-1" id="about-heading">
-              Engineering the <span class="gradient-text">Future</span>
+              Built to <span class="gradient-text">Ship Real Systems</span>
             </h2>
             <p class="section-desc reveal reveal-delay-2">
-              VITonomous is a student-driven team at VIT Bhopal University focused on building intelligent,
-              autonomous systems. We compete, collaborate, and create.
+              VITonomous is a student-run engineering team at VIT Bhopal University working on
+              intelligent, autonomous systems — from perception and control software to reliable
+              deployment pipelines.
             </p>
             <p class="section-desc reveal reveal-delay-3" style="margin-top:16px;">
-              Founded in 2026 by a passionate cohort of second-year CSE students, we believe great
-              engineering happens at the intersection of curiosity and discipline.
+              Founded in 2026 by second-year CSE students, we focus on learning by building:
+              competing at hackathons, prototyping hardware-software stacks, and iterating fast.
             </p>
-            <a href="team.html" class="hero-cta reveal reveal-delay-4"
-               style="margin-top:32px;display:inline-flex;text-decoration:none;">
-              <span>Meet the Team</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px;" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;" class="reveal reveal-delay-4">
+              <a href="team.html" class="hero-cta">
+                <span>Meet the Team</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="events.html" class="hero-cta-ghost">
+                <span>Events Attended</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -323,56 +427,72 @@
         <div class="text-center">
           <div class="section-label reveal" style="justify-content:center;">What We Do</div>
           <h2 class="section-title reveal reveal-delay-1" id="features-heading">
-            Built for <span class="gradient-text">Impact</span>
+            Core Engineering <span class="gradient-text">Pillars</span>
           </h2>
           <p class="section-desc reveal reveal-delay-2" style="margin:0 auto;">
-            Four pillars that define the VITonomous experience — from concept to competition floor.
+            Four focused areas that define how our team designs, builds, and ships autonomous systems.
           </p>
         </div>
 
         <div class="features-grid">
-          <!-- Card 1 -->
           <article class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">🤖</div>
+            <div class="feature-card-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><path d="M8 13h.01M16 13h.01"/><path d="M9 18v3M15 18v3"/></svg>
+              </div>
+              <span class="feature-index">01</span>
+            </div>
             <h3 class="feature-title">Autonomous Systems</h3>
             <p class="feature-desc">
-              Designing and building systems that sense, decide, and act — without human intervention.
-              From path-planning to real-time control pipelines.
+              Designing systems that sense, decide, and act reliably — covering path planning,
+              embedded control loops, and real-time software architecture.
             </p>
-            <div class="feature-tag">Core</div>
+            <span class="feature-tag">Core Track</span>
           </article>
 
-          <!-- Card 2 -->
           <article class="feature-card reveal reveal-delay-1">
-            <div class="feature-icon" aria-hidden="true" style="background:linear-gradient(135deg,#0891b2,#06b6d4);">🧠</div>
+            <div class="feature-card-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              </div>
+              <span class="feature-index">02</span>
+            </div>
             <h3 class="feature-title">AI &amp; Machine Learning</h3>
             <p class="feature-desc">
-              Deploying neural networks, computer vision, and predictive models to solve
-              real engineering problems at competition scale.
+              Applying computer vision, inference pipelines, and predictive modeling to solve
+              practical engineering problems under real constraints.
             </p>
-            <div class="feature-tag">Advanced</div>
+            <span class="feature-tag">Intelligence</span>
           </article>
 
-          <!-- Card 3 -->
           <article class="feature-card reveal reveal-delay-2">
-            <div class="feature-icon" aria-hidden="true" style="background:linear-gradient(135deg,#7c3aed,#c084fc);">🏆</div>
-            <h3 class="feature-title">Competition &amp; Research</h3>
+            <div class="feature-card-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              </div>
+              <span class="feature-index">03</span>
+            </div>
+            <h3 class="feature-title">Competitions &amp; Research</h3>
             <p class="feature-desc">
-              Participating in national and international events — applying classroom theory
-              to real-world engineering challenges.
+              Testing our builds at national hackathons, ideathons, and symposiums — turning
+              classroom fundamentals into field-tested prototypes.
             </p>
-            <div class="feature-tag">Impact</div>
+            <span class="feature-tag">Events</span>
           </article>
 
-          <!-- Card 4 -->
           <article class="feature-card reveal reveal-delay-3">
-            <div class="feature-icon" aria-hidden="true" style="background:linear-gradient(135deg,#059669,#34d399);">🌐</div>
+            <div class="feature-card-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </div>
+              <span class="feature-index">04</span>
+            </div>
             <h3 class="feature-title">Cloud &amp; Automation</h3>
             <p class="feature-desc">
-              Leveraging cloud infrastructure and automation pipelines to deploy,
-              monitor, and scale intelligent systems efficiently.
+              Building clean telemetry, deployment, and automation workflows so prototypes are
+              reproducible, observable, and easy to scale.
             </p>
-            <div class="feature-tag">Scale</div>
+            <span class="feature-tag">Infrastructure</span>
           </article>
         </div>
       </div>
@@ -380,32 +500,54 @@
 
     <div class="divider"></div>
 
-    <!-- ── MISSION STRIP ── -->
+    <!-- ── STATS STRIP ── -->
     <section aria-labelledby="mission-heading">
       <div class="section-inner">
         <div class="text-center mb-48">
           <div class="section-label reveal" style="justify-content:center;">By the Numbers</div>
           <h2 class="section-title reveal reveal-delay-1" id="mission-heading">
-            Small Team, <span class="gradient-text">Huge Drive</span>
+            Small Team, <span class="gradient-text">High Execution</span>
           </h2>
         </div>
 
         <div class="mission-strip reveal">
           <div class="mission-item">
-            <div class="mission-num" data-count="4" data-suffix="">0</div>
+            <div class="mission-num" data-count="4" data-suffix="">4</div>
             <div class="mission-label">Core Members</div>
           </div>
           <div class="mission-item">
-            <div class="mission-num" data-count="3" data-suffix="+">0</div>
+            <div class="mission-num" data-count="3" data-suffix="+">3+</div>
             <div class="mission-label">Events Attended</div>
           </div>
           <div class="mission-item">
-            <div class="mission-num" data-count="2" data-suffix="">0</div>
-            <div class="mission-label">Specializations</div>
+            <div class="mission-num" data-count="3" data-suffix="">3</div>
+            <div class="mission-label">Engineering Tracks</div>
           </div>
           <div class="mission-item">
-            <div class="mission-num" data-count="100" data-suffix="%">0</div>
-            <div class="mission-label">Passion</div>
+            <div class="mission-num" data-count="2026" data-suffix="">2026</div>
+            <div class="mission-label">Year Founded</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA ── -->
+    <section style="padding-top:0;" aria-labelledby="cta-heading">
+      <div class="section-inner">
+        <div class="cta-panel reveal">
+          <h2 class="cta-panel-title" id="cta-heading">Interested in collaborating?</h2>
+          <p class="cta-panel-desc">
+            Whether it's sponsorships, hackathon partnerships, or technical discussions, our team
+            responds within 1–2 business days.
+          </p>
+          <div class="hero-cta-group">
+            <a href="contact.html" class="hero-cta">
+              <span>Get in Touch</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="projects.html" class="hero-cta-ghost">
+              <span>View Projects</span>
+            </a>
           </div>
         </div>
       </div>
@@ -416,36 +558,28 @@
   <footer role="contentinfo">
     <div class="footer-inner">
       <div class="footer-grid">
-
-        <!-- Brand col -->
         <div class="footer-brand">
           <div class="footer-logo-wrap">
             <div class="footer-logo-img">
-              <img src="images/logo.png" alt="VITonomous Logo" width="40" height="40" loading="lazy" />
+              <img src="images/logo.png" alt="VITonomous Logo" width="38" height="38" loading="lazy" />
             </div>
             <span class="footer-brand-name">VITonomous</span>
           </div>
           <p class="footer-tagline">
             VIT Bhopal's autonomous systems team — building intelligent machines that think, move, and compete.
           </p>
-
           <address class="footer-contact-list" style="font-style:normal;">
             <div class="footer-contact-item">
-              <span class="fci" aria-hidden="true">💬</span>
-              <a href="contact.html">Contact us</a>
-            </div>
-            <div class="footer-contact-item">
-              <span class="fci" aria-hidden="true">✉</span>
+              <span class="fci" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
               <a href="mailto:contact@vitonomous.com">contact@vitonomous.com</a>
             </div>
             <div class="footer-contact-item">
-              <span class="fci" aria-hidden="true">📞</span>
+              <span class="fci" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span>
               <a href="tel:+919311046300">+91 93110 46300</a>
             </div>
           </address>
         </div>
 
-        <!-- Navigation col -->
         <div>
           <h3 class="footer-col-title">Navigation</h3>
           <nav class="footer-links" aria-label="Footer navigation">
@@ -457,18 +591,16 @@
           </nav>
         </div>
 
-        <!-- Team col -->
         <div>
           <h3 class="footer-col-title">Team</h3>
           <div class="footer-links">
             <a href="team.html">Hanish Singla</a>
-            <a href="team.html">Shraddha Gupta</a>
+            <a href="team.html">Anjali Kumari</a>
             <a href="team.html">Vaishnavi Sen</a>
-            <a href="team.html">Abhash Pandey</a>
+            <a href="team.html">Abhash Kumar</a>
           </div>
         </div>
 
-        <!-- Connect col -->
         <div>
           <h3 class="footer-col-title">Connect With Us</h3>
           <div class="footer-links">
@@ -479,20 +611,17 @@
         </div>
       </div>
 
-      <!-- Footer bottom -->
       <div class="footer-bottom">
-        <p class="footer-copy">
-          © <span id="footer-year"></span> VITonomous · VIT Bhopal University · All rights reserved.
-        </p>
+        <p class="footer-copy">© <span id="footer-year"></span> VITonomous · VIT Bhopal University · All rights reserved.</p>
         <div class="footer-socials" aria-label="Social media links">
           <a href="mailto:contact@vitonomous.com" class="social-btn" aria-label="Email VITonomous">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </a>
           <a href="tel:+919311046300" class="social-btn" aria-label="Call VITonomous">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
           </a>
           <a href="contact.html" class="social-btn" aria-label="Contact VITonomous">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
           </a>
         </div>
       </div>

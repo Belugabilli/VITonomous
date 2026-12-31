@@ -78,26 +78,8 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 })();
 
 /* =====================================================
-   3. 3D TILT on cards
+   3. Card hover handled via crisp CSS transitions
    ===================================================== */
-(function initTilt() {
-  const CARDS = $$('.feature-card, .team-card, .event-card');
-
-  CARDS.forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width  - 0.5;   // -0.5 → +0.5
-      const y = (e.clientY - r.top)  / r.height - 0.5;
-      card.style.transform = `perspective(600px) rotateY(${x * 14}deg) rotateX(${-y * 10}deg) translateY(-8px) scale(1.02)`;
-      card.style.transition = 'transform 0.08s linear';
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform  = '';
-      card.style.transition = 'transform 0.5s cubic-bezier(0.34,1.56,0.64,1)';
-    });
-  });
-})();
 
 /* =====================================================
    4. PARTICLE CANVAS — hero background particles

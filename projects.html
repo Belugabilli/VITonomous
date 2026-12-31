@@ -3,274 +3,169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
 
   <!-- SEO -->
-  <title>Projects — VITonomous</title>
-  <meta name="description" content="VITonomous projects page — autonomous systems, robotics, and AI projects. Coming soon from VIT Bhopal's premier engineering team." />
-  <meta name="keywords" content="VITonomous projects, autonomous robotics projects, VIT Bhopal AI projects" />
+  <title>Projects — VITonomous | VIT Bhopal University</title>
+  <meta name="description" content="Explore VITonomous engineering projects in autonomous navigation, applied AI & computer vision, embedded systems, and cloud telemetry at VIT Bhopal University." />
+  <meta name="keywords" content="VITonomous projects, autonomous robotics projects, VIT Bhopal AI projects, embedded systems, cloud telemetry" />
   <meta name="author" content="VITonomous Team" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://vitonomous.com/projects.html" />
 
   <!-- Open Graph -->
   <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="VITonomous" />
+  <meta property="og:locale"      content="en_IN" />
   <meta property="og:url"         content="https://vitonomous.com/projects.html" />
   <meta property="og:title"       content="Projects — VITonomous" />
-  <meta property="og:description" content="Autonomous systems, robotics and AI projects from VITonomous — coming soon." />
-  <meta property="og:image"       content="images/logo.png" />
+  <meta property="og:description" content="Autonomous systems, robotics, and AI engineering work from VITonomous at VIT Bhopal University." />
+  <meta property="og:image"       content="https://vitonomous.com/images/logo.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="Projects — VITonomous" />
-  <meta name="twitter:description" content="VITonomous projects — coming soon." />
+  <meta name="twitter:description" content="VITonomous autonomous systems and robotics projects — documentation coming soon." />
+  <meta name="twitter:image"       content="https://vitonomous.com/images/logo.png" />
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vitonomous.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://vitonomous.com/projects.html" }
+        ]
+      },
+      {
+        "@type": "CollectionPage",
+        "name": "VITonomous Projects",
+        "url": "https://vitonomous.com/projects.html",
+        "description": "Engineering project tracks developed by VITonomous at VIT Bhopal University."
+      }
+    ]
+  }
+  </script>
 
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
 
   <style>
-    /* ── Projects Coming Soon — page-scoped styles ── */
-
-    /* Full-page centered layout */
-    .cs-page {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 120px 24px 80px;
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-    }
-
-    /* Blobs */
-    .cs-blob-tl {
-      position: absolute; top: -120px; left: -120px;
-      width: 600px; height: 600px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(124,58,237,0.18), transparent 65%);
-      filter: blur(60px); pointer-events: none;
-      animation: morphShape 14s ease-in-out infinite;
-    }
-
-    .cs-blob-br {
-      position: absolute; bottom: -100px; right: -100px;
-      width: 450px; height: 450px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(6,182,212,0.14), transparent 65%);
-      filter: blur(50px); pointer-events: none;
-      animation: morphShape2 10s ease-in-out infinite;
-    }
-
-    /* Central animated icon */
-    .cs-icon-wrap {
-      position: relative;
-      width: 160px; height: 160px;
-      margin: 0 auto 48px;
-    }
-
-    .cs-ring {
-      position: absolute; inset: 0;
-      border-radius: 50%;
-      border: 1px dashed rgba(124,58,237,0.4);
-      animation: rotateSlow 16s linear infinite;
-    }
-
-    .cs-ring:nth-child(2) {
-      inset: 10%;
-      border-color: rgba(6,182,212,0.3);
-      animation: rotateReverse 10s linear infinite;
-    }
-
-    .cs-ring:nth-child(3) {
-      inset: 22%;
-      border-color: rgba(168,85,247,0.2);
-      animation: rotateSlow 7s linear infinite;
-    }
-
-    .cs-icon-inner {
-      position: absolute; inset: 30%;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent3));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2rem;
-      box-shadow: 0 0 60px rgba(124,58,237,0.7), 0 0 120px rgba(124,58,237,0.25);
-      animation: pulseGlow 3s ease-in-out infinite;
-    }
-
-    /* Orbit dots */
-    .cs-orbit-dot {
-      position: absolute; width: 10px; height: 10px;
-      border-radius: 50%;
-      background: var(--clr-accent2);
-      box-shadow: 0 0 14px rgba(168,85,247,0.9);
-      top: 50%; left: 50%;
-      animation: orbit 6s linear infinite;
-    }
-
-    .cs-orbit-dot:nth-child(5) {
-      background: var(--clr-accent3);
-      box-shadow: 0 0 14px rgba(6,182,212,0.9);
-      animation-duration: 9s;
-      animation-delay: -3.5s;
-    }
-
-    /* Badge */
-    .cs-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--clr-gold);
-      background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.2);
-      padding: 6px 18px; border-radius: var(--radius-pill);
-      margin-bottom: 24px;
-    }
-
-    .cs-badge-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--clr-gold);
-      animation: pulseGlow 2s ease-in-out infinite;
-    }
-
-    /* Headline */
-    .cs-title {
-      font-family: var(--ff-display);
-      font-size: clamp(3rem, 8vw, 6rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.0;
-      margin-bottom: 20px;
-    }
-
-    .cs-subtitle {
-      font-size: clamp(1rem, 2vw, 1.15rem);
-      color: var(--clr-muted);
-      max-width: 520px;
-      margin: 0 auto 48px;
-      line-height: 1.75;
-    }
-
-    /* Waveform loader */
-    .cs-waveform {
-      display: flex; align-items: center; justify-content: center;
-      gap: 5px;
-      margin-bottom: 48px;
-    }
-
-    .cs-wave-bar {
-      width: 4px; border-radius: 2px;
-      background: linear-gradient(to top, var(--clr-accent), var(--clr-accent3));
-      animation: waveform 1.2s ease-in-out infinite;
-    }
-
-    .cs-wave-bar:nth-child(1) { height: 16px; animation-delay: 0s; }
-    .cs-wave-bar:nth-child(2) { height: 28px; animation-delay: 0.1s; }
-    .cs-wave-bar:nth-child(3) { height: 40px; animation-delay: 0.2s; }
-    .cs-wave-bar:nth-child(4) { height: 28px; animation-delay: 0.3s; }
-    .cs-wave-bar:nth-child(5) { height: 18px; animation-delay: 0.4s; }
-    .cs-wave-bar:nth-child(6) { height: 32px; animation-delay: 0.5s; }
-    .cs-wave-bar:nth-child(7) { height: 24px; animation-delay: 0.6s; }
-    .cs-wave-bar:nth-child(8) { height: 38px; animation-delay: 0.7s; }
-    .cs-wave-bar:nth-child(9) { height: 20px; animation-delay: 0.8s; }
-
-    /* Teaser cards */
-    .cs-teaser-grid {
+    .track-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
-      max-width: 800px;
-      width: 100%;
-      margin: 0 auto 48px;
+      margin-top: 16px;
     }
 
-    .cs-teaser-card {
+    @media (max-width: 960px) {
+      .track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .track-grid { grid-template-columns: 1fr; }
+    }
+
+    .track-card {
       background: var(--clr-card);
       border: 1px solid var(--clr-border);
-      border-radius: 20px;
-      padding: 28px 22px;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.3s, transform 0.3s var(--bounce);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.25s var(--transition), border-color 0.25s var(--transition), background 0.25s var(--transition);
     }
 
-    .cs-teaser-card::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(124,58,237,0.07), transparent 60%);
-      opacity: 0; transition: opacity 0.3s;
+    .track-card:hover {
+      transform: translateY(-3px);
+      background: var(--clr-card-hover);
+      border-color: var(--clr-border-hi);
     }
 
-    .cs-teaser-card:hover { border-color: rgba(124,58,237,0.35); transform: translateY(-4px); }
-    .cs-teaser-card:hover::before { opacity: 1; }
-
-    .cs-teaser-icon {
-      font-size: 1.8rem; margin-bottom: 14px;
-      animation: floatUp 4s ease-in-out infinite;
+    .track-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(124,58,237,0.12);
+      border: 1px solid rgba(167,139,250,0.2);
+      color: #c4b5fd;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .cs-teaser-card:nth-child(2) .cs-teaser-icon { animation-delay: -1.3s; }
-    .cs-teaser-card:nth-child(3) .cs-teaser-icon { animation-delay: -2.7s; }
-    .cs-teaser-card:nth-child(4) .cs-teaser-icon { animation-delay: -0.7s; }
+    .track-icon svg { width: 20px; height: 20px; }
 
-    .cs-teaser-name {
+    .track-title {
       font-family: var(--ff-display);
-      font-size: 1rem; font-weight: 600;
+      font-size: 1.24rem;
+      font-weight: 600;
       color: var(--clr-white);
-      margin-bottom: 6px;
+      letter-spacing: -0.015em;
     }
 
-    .cs-teaser-status {
-      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--clr-gold);
-      display: flex; align-items: center; gap: 6px;
+    .track-desc {
+      font-size: 0.9rem;
+      color: var(--clr-text-dim);
+      line-height: 1.65;
     }
 
-    .cs-teaser-status::before {
-      content: ''; width: 5px; height: 5px; border-radius: 50%;
-      background: var(--clr-gold);
-      animation: pulseGlow 2s ease-in-out infinite;
+    .track-status {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--clr-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
-    /* CTA row */
-    .cs-cta-row {
-      display: flex; align-items: center; justify-content: center;
-      gap: 16px; flex-wrap: wrap;
+    .track-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a78bfa;
     }
 
-    .cs-cta-primary {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent2));
-      color: white; font-family: var(--ff-body); font-size: 0.95rem; font-weight: 700;
-      padding: 13px 32px; border-radius: var(--radius-pill);
-      text-decoration: none;
-      transition: all 0.3s var(--bounce);
-      box-shadow: 0 8px 32px rgba(124,58,237,0.4);
-      position: relative; overflow: hidden;
+    .status-banner {
+      margin-top: 28px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--clr-border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
-    .cs-cta-primary::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, var(--clr-accent2), var(--clr-accent3));
-      opacity: 0; transition: opacity 0.3s;
+    .status-banner-title {
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--clr-white);
+      margin-bottom: 4px;
     }
 
-    .cs-cta-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(124,58,237,0.6); }
-    .cs-cta-primary:hover::after { opacity: 1; }
-    .cs-cta-primary span { position: relative; z-index: 1; }
-    .cs-cta-primary svg { position: relative; z-index: 1; transition: transform 0.3s var(--bounce); }
-    .cs-cta-primary:hover svg { transform: translateX(5px); }
-
-    .cs-cta-secondary {
-      display: inline-flex; align-items: center; gap: 8px;
-      color: var(--clr-muted); font-size: 0.9rem; font-weight: 500;
-      text-decoration: none;
-      transition: color 0.2s;
+    .status-banner-sub {
+      font-size: 0.88rem;
+      color: var(--clr-text-dim);
     }
-
-    .cs-cta-secondary:hover { color: var(--clr-white); }
   </style>
 </head>
 
 <body>
-
-  <!-- Animated background -->
   <div class="bg-mesh" aria-hidden="true"></div>
   <div class="bg-grid"  aria-hidden="true"></div>
 
@@ -299,7 +194,6 @@
     </nav>
   </header>
 
-  <!-- Mobile nav -->
   <nav class="nav-mobile" aria-label="Mobile navigation">
     <a href="index.html">Home</a>
     <a href="team.html">Team</a>
@@ -309,59 +203,66 @@
   </nav>
 
   <main>
-    <section class="cs-page" aria-labelledby="cs-heading">
-      <!-- Atmospheric blobs -->
-      <div class="cs-blob-tl" aria-hidden="true"></div>
-      <div class="cs-blob-br" aria-hidden="true"></div>
-
-      <!-- Animated orb icon -->
-      <div class="cs-icon-wrap" aria-hidden="true">
-        <div class="cs-ring"></div>
-        <div class="cs-ring"></div>
-        <div class="cs-ring"></div>
-        <div class="cs-orbit-dot"></div>
-        <div class="cs-orbit-dot"></div>
-        <div class="cs-icon-inner">🛠</div>
+    <section class="page-hero" aria-labelledby="projects-heading">
+      <div class="page-blob-1" aria-hidden="true"></div>
+      <div class="page-hero-inner">
+        <div class="page-hero-label reveal">Engineering Tracks</div>
+        <h1 class="page-hero-title reveal reveal-delay-1" id="projects-heading">
+          Projects <span class="gradient-text">In Progress</span>
+        </h1>
+        <p class="page-hero-desc reveal reveal-delay-2">
+          We're documenting our builds, schematics, and repositories right now. Below are the
+          three engineering tracks currently in active development.
+        </p>
       </div>
+    </section>
 
-      <!-- Label -->
-      <div class="cs-badge">
-        <span class="cs-badge-dot"></span>
-        In Development
-      </div>
+    <section style="padding-top:0;" aria-labelledby="tracks-heading">
+      <div class="section-inner">
+        <h2 class="sr-only" id="tracks-heading">Active Tracks</h2>
 
-      <!-- Headline -->
-      <h1 class="cs-title" id="cs-heading">
-        Projects <span class="gradient-text">Soon</span>
-      </h1>
+        <div class="track-grid">
+          <article class="track-card reveal">
+            <span class="track-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            </span>
+            <h3 class="track-title">Autonomous Navigation</h3>
+            <p class="track-desc">Path planning, sensor fusion, and reliable control algorithms built for constrained compute and real-time response.</p>
+            <div class="track-status">Documentation Pending</div>
+          </article>
 
-      <p class="cs-subtitle">
-        We're building something extraordinary. Our projects page is currently under construction —
-        check back soon to see what VITonomous is engineering next.
-      </p>
+          <article class="track-card reveal reveal-delay-1">
+            <span class="track-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <h3 class="track-title">Perception &amp; AI</h3>
+            <p class="track-desc">Lightweight vision models and data pipelines designed to detect, classify, and inform downstream decisions quickly.</p>
+            <div class="track-status">Prototyping</div>
+          </article>
 
-      <!-- Waveform progress indicator -->
-      <div class="cs-waveform" aria-hidden="true" role="presentation">
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-      </div>
+          <article class="track-card reveal reveal-delay-2">
+            <span class="track-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+            <h3 class="track-title">Cloud &amp; Telemetry</h3>
+            <p class="track-desc">Automated deployment workflows, remote logging, and monitoring dashboards supporting hardware and software testing.</p>
+            <div class="track-status">In Development</div>
+          </article>
+        </div>
 
-      <!-- CTA -->
-      <div class="cs-cta-row">
-        <a href="index.html" class="cs-cta-primary">
-          <span>Back to Home</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            style="width:17px;height:17px;" aria-hidden="true">
-            <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-          </svg>
-        </a>
+        <div class="status-banner reveal reveal-delay-3">
+          <div>
+            <div class="status-banner-title">Case studies &amp; demos publishing soon</div>
+            <div class="status-banner-sub">Reach out if you'd like an early overview of what VITonomous is building.</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="contact.html" class="hero-cta">
+              <span>Collaborate With Us</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="index.html" class="hero-cta-ghost"><span>Back to Home</span></a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -373,7 +274,7 @@
         <div class="footer-brand">
           <div class="footer-logo-wrap">
             <div class="footer-logo-img">
-              <img src="images/logo.png" alt="VITonomous Logo" width="40" height="40" loading="lazy" />
+              <img src="images/logo.png" alt="VITonomous Logo" width="38" height="38" loading="lazy" />
             </div>
             <span class="footer-brand-name">VITonomous</span>
           </div>
@@ -382,36 +283,32 @@
           </p>
           <address class="footer-contact-list" style="font-style:normal;">
             <div class="footer-contact-item">
-              <span class="fci" aria-hidden="true">💬</span>
-              <a href="contact.html">Contact us</a>
-            </div>
-            <div class="footer-contact-item">
-              <span class="fci" aria-hidden="true">✉</span>
+              <span class="fci" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
               <a href="mailto:contact@vitonomous.com">contact@vitonomous.com</a>
             </div>
             <div class="footer-contact-item">
-              <span class="fci" aria-hidden="true">📞</span>
+              <span class="fci" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span>
               <a href="tel:+919311046300">+91 93110 46300</a>
             </div>
           </address>
         </div>
         <div>
           <h3 class="footer-col-title">Navigation</h3>
-            <nav class="footer-links" aria-label="Footer navigation">
-              <a href="index.html">Home</a>
-              <a href="team.html">Our Team</a>
-              <a href="events.html">Events Attended</a>
-              <a href="projects.html">Projects</a>
-              <a href="contact.html">Contact Us</a>
-            </nav>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="team.html">Our Team</a>
+            <a href="events.html">Events Attended</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact Us</a>
+          </nav>
         </div>
         <div>
           <h3 class="footer-col-title">Team</h3>
           <div class="footer-links">
             <a href="team.html">Hanish Singla</a>
-            <a href="team.html">Shraddha Gupta</a>
+            <a href="team.html">Anjali Kumari</a>
             <a href="team.html">Vaishnavi Sen</a>
-            <a href="team.html">Abhash Pandey</a>
+            <a href="team.html">Abhash Kumar</a>
           </div>
         </div>
         <div>
@@ -424,18 +321,16 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">
-          © <span id="footer-year"></span> VITonomous · VIT Bhopal University · All rights reserved.
-        </p>
+        <p class="footer-copy">© <span id="footer-year"></span> VITonomous · VIT Bhopal University · All rights reserved.</p>
         <div class="footer-socials" aria-label="Social media links">
           <a href="mailto:contact@vitonomous.com" class="social-btn" aria-label="Email VITonomous">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </a>
           <a href="tel:+919311046300" class="social-btn" aria-label="Call VITonomous">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
           </a>
           <a href="contact.html" class="social-btn" aria-label="Contact VITonomous">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
           </a>
         </div>
       </div>

@@ -3,400 +3,323 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
 
   <!-- SEO -->
-  <title>Contact Us — VITonomous</title>
-  <meta name="description" content="Get in touch with VITonomous — VIT Bhopal University's autonomous systems team. Send us a message and we'll get back to you within 1–2 business days." />
-  <meta name="keywords" content="VITonomous contact, VIT Bhopal autonomous systems, contact robotics team" />
+  <title>Contact Us — VITonomous | VIT Bhopal University</title>
+  <meta name="description" content="Get in touch with VITonomous — VIT Bhopal University's autonomous systems team. Reach out for collaborations, sponsorships, or project inquiries." />
+  <meta name="keywords" content="VITonomous contact, VIT Bhopal autonomous systems, robotics team sponsorship, contact engineering team" />
   <meta name="author" content="VITonomous Team" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://vitonomous.com/contact.html" />
 
   <!-- Open Graph -->
   <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="VITonomous" />
+  <meta property="og:locale"      content="en_IN" />
   <meta property="og:url"         content="https://vitonomous.com/contact.html" />
   <meta property="og:title"       content="Contact Us — VITonomous" />
-  <meta property="og:description" content="Reach out to VITonomous at VIT Bhopal University." />
-  <meta property="og:image"       content="images/logo.png" />
+  <meta property="og:description" content="Reach out to VITonomous at VIT Bhopal University for collaborations, sponsorships, and inquiries." />
+  <meta property="og:image"       content="https://vitonomous.com/images/logo.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="Contact Us — VITonomous" />
-  <meta name="twitter:description" content="Get in touch with VITonomous." />
+  <meta name="twitter:description" content="Get in touch with VITonomous at VIT Bhopal University." />
+  <meta name="twitter:image"       content="https://vitonomous.com/images/logo.png" />
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vitonomous.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Contact Us", "item": "https://vitonomous.com/contact.html" }
+        ]
+      },
+      {
+        "@type": "ContactPage",
+        "name": "Contact VITonomous",
+        "url": "https://vitonomous.com/contact.html",
+        "description": "Contact page for VITonomous at VIT Bhopal University."
+      }
+    ]
+  }
+  </script>
 
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
 
   <!-- EmailJS SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
   <style>
-    /* ── Contact page specific ── */
+    .contact-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: start;
+    }
 
-    /* Info panel */
+    @media (max-width: 860px) {
+      .contact-wrap { grid-template-columns: 1fr; gap: 36px; }
+      .contact-info-panel { position: static; }
+    }
+
     .contact-info-panel {
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 24px;
       position: sticky;
-      top: 110px;
+      top: 108px;
     }
 
     .contact-info-title {
       font-family: var(--ff-display);
-      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }
 
     .contact-info-sub {
-      font-size: 0.9375rem;
-      color: var(--clr-muted);
+      font-size: 0.94rem;
+      color: var(--clr-text-dim);
       line-height: 1.7;
     }
 
-    /* Animated visual orb */
-    .contact-orb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1;
-      max-width: 340px;
-    }
-
-    .contact-orb-ring {
-      position: absolute; inset: 0;
-      border-radius: 50%;
-      border: 1px dashed rgba(124,58,237,0.35);
-      animation: rotateSlow 18s linear infinite;
-    }
-
-    .contact-orb-ring:nth-child(2) {
-      inset: 12%;
-      border-color: rgba(6,182,212,0.25);
-      animation: rotateReverse 12s linear infinite;
-    }
-
-    .contact-orb-blob {
-      position: absolute; inset: 22%;
-      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-      background: linear-gradient(135deg, rgba(124,58,237,0.35), rgba(6,182,212,0.2));
-      animation: morphShape 9s ease-in-out infinite;
-      filter: blur(6px);
-    }
-
-    .contact-orb-center {
-      position: absolute; inset: 35%;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent3));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.6rem;
-      box-shadow: 0 0 60px rgba(124,58,237,0.6), 0 0 120px rgba(124,58,237,0.2);
-      animation: pulseGlow 3s ease-in-out infinite;
-    }
-
-    .contact-orbit-dot {
-      position: absolute; width: 10px; height: 10px;
-      border-radius: 50%;
-      background: var(--clr-accent2);
-      box-shadow: 0 0 14px rgba(168,85,247,0.8);
-      top: 50%; left: 50%;
-      animation: orbit 7s linear infinite;
-    }
-
-    .contact-orbit-dot:nth-child(5) {
-      background: var(--clr-accent3);
-      box-shadow: 0 0 14px rgba(6,182,212,0.8);
-      animation-duration: 10s;
-      animation-delay: -4s;
-    }
-
-    /* Info chips */
     .contact-chips {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .contact-chip {
       display: flex;
       align-items: center;
       gap: 14px;
-      background: rgba(255,255,255,0.04);
+      background: var(--clr-card);
       border: 1px solid var(--clr-border);
       border-radius: 14px;
-      padding: 14px 18px;
-      transition: border-color 0.3s, background 0.3s;
+      padding: 15px 18px;
+      transition: border-color 0.2s var(--transition), background 0.2s var(--transition);
       text-decoration: none;
       color: inherit;
     }
 
-    .contact-chip:hover {
-      border-color: rgba(124,58,237,0.4);
-      background: rgba(124,58,237,0.06);
+    a.contact-chip:hover {
+      border-color: var(--clr-border-hi);
+      background: var(--clr-card-hover);
     }
 
     .contact-chip-icon {
-      width: 38px; height: 38px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: rgba(124,58,237,0.15);
-      border: 1px solid rgba(124,58,237,0.2);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem;
+      background: rgba(124,58,237,0.12);
+      border: 1px solid rgba(167,139,250,0.2);
+      color: #c4b5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
-    .contact-chip-text { display: flex; flex-direction: column; gap: 2px; }
-    .contact-chip-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--clr-muted); }
-    .contact-chip-value { font-size: 0.875rem; font-weight: 500; color: var(--clr-white); }
+    .contact-chip-icon svg { width: 17px; height: 17px; }
 
-    /* Form panel */
+    .contact-chip-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .contact-chip-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--clr-muted); }
+    .contact-chip-value { font-size: 0.9rem; font-weight: 500; color: var(--clr-white); overflow-wrap: anywhere; }
+
+    /* Form card */
     .contact-form-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.035);
+    }
+
+    @media (max-width: 520px) {
+      .contact-form-panel { padding: 24px 20px; border-radius: 16px; }
     }
 
     .contact-form-header {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 28px;
     }
 
     .contact-form-title {
       font-family: var(--ff-display);
-      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }
 
     .contact-form-sub {
-      font-size: 0.9375rem;
-      color: var(--clr-muted);
+      font-size: 0.92rem;
+      color: var(--clr-text-dim);
       line-height: 1.65;
     }
 
-    /* Form elements — extend global */
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
 
     .form-group { display: flex; flex-direction: column; gap: 7px; }
 
     .form-label {
-      font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.7);
-      letter-spacing: 0.03em;
+      font-size: 0.8rem; font-weight: 500; color: #d4d4d8;
     }
-    .form-label .req { color: var(--clr-gold); margin-left: 2px; }
+    .form-label .req { color: #c4b5fd; margin-left: 2px; }
 
     .form-input, .form-textarea, .form-select {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--clr-border);
-      border-radius: 12px; padding: 12px 16px;
-      font-family: var(--ff-body); font-size: 0.9rem; color: var(--clr-white);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--ff-body);
+      font-size: 0.92rem;
+      color: var(--clr-white);
       outline: none;
-      transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
       -webkit-appearance: none;
     }
 
-    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-input::placeholder, .form-textarea::placeholder { color: #71717a; }
 
     .form-input:focus, .form-textarea:focus, .form-select:focus {
-      border-color: var(--clr-accent);
-      box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
-      background: rgba(255,255,255,0.07);
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139,92,246,0.16);
+      background: rgba(255,255,255,0.05);
     }
 
-    .form-textarea { resize: vertical; min-height: 140px; }
-
-    .form-select option { background: #1e1e2e; color: var(--clr-white); }
-
-    .form-note { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+    .form-textarea { resize: vertical; min-height: 136px; }
+    .form-select option { background: #141418; color: var(--clr-white); }
+    .form-note { font-size: 0.78rem; color: var(--clr-muted); }
 
     .form-submit {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent2));
-      color: white; font-family: var(--ff-body); font-size: 0.975rem; font-weight: 700;
-      padding: 14px 36px; border-radius: var(--radius-pill);
-      border: none; cursor: pointer;
-      transition: all 0.3s var(--bounce);
-      position: relative; overflow: hidden;
-      box-shadow: 0 8px 32px rgba(124,58,237,0.4);
-      align-self: flex-start;
+      display: inline-flex; align-items: center; gap: 9px;
+      background: #f4f4f5;
+      color: #09090b;
+      font-family: var(--ff-body); font-size: 0.92rem; font-weight: 600;
+      padding: 12px 28px; border-radius: var(--radius-pill);
+      border: 1px solid #f4f4f5; cursor: pointer;
+      transition: transform 0.2s var(--transition), background 0.2s var(--transition), border-color 0.2s var(--transition), color 0.2s var(--transition);
     }
 
-    .form-submit::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, var(--clr-accent2), var(--clr-accent3));
-      opacity: 0; transition: opacity 0.3s;
+    .form-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #7c3aed;
+      border-color: #7c3aed;
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(124,58,237,0.3);
     }
 
-    .form-submit:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(124,58,237,0.6); }
-    .form-submit:hover:not(:disabled)::after { opacity: 1; }
-    .form-submit:disabled { opacity: 0.65; cursor: not-allowed; }
-    .form-submit span { position: relative; z-index: 1; }
-    .form-submit svg { position: relative; z-index: 1; transition: transform 0.3s var(--bounce); }
-    .form-submit:hover:not(:disabled) svg { transform: translateX(5px); }
+    .form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .form-submit::after { content: none; }
 
-    /* Loading spinner inside button */
     .btn-spinner {
-      width: 16px; height: 16px;
-      border: 2px solid rgba(255,255,255,0.4);
-      border-top-color: white;
+      width: 15px; height: 15px;
+      border: 2px solid rgba(9,9,11,0.3);
+      border-top-color: #09090b;
       border-radius: 50%;
       animation: spinBtn 0.7s linear infinite;
       display: none;
-      position: relative; z-index: 1;
     }
     .form-submit.loading .btn-spinner { display: block; }
     .form-submit.loading .btn-arrow { display: none; }
+    @keyframes spinBtn { to { transform: rotate(360deg); } }
 
-    @keyframes spinBtn {
-      to { transform: rotate(360deg); }
-    }
-
-    /* ── SUCCESS STATE ── */
     .success-screen {
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 28px;
-      padding: 60px 24px;
-      min-height: 400px;
+      gap: 20px;
+      padding: 48px 16px;
+      min-height: 360px;
     }
-
     .success-screen.visible { display: flex; }
 
-    .success-icon-wrap {
-      position: relative;
-      width: 100px; height: 100px;
-    }
-
-    .success-ring {
-      position: absolute; inset: 0;
-      border-radius: 50%;
-      border: 2px solid rgba(124,58,237,0.4);
-      animation: rotateSlow 6s linear infinite;
-    }
-
-    .success-ring:nth-child(2) {
-      inset: 10%;
-      border-color: rgba(6,182,212,0.3);
-      animation: rotateReverse 4s linear infinite;
-    }
-
     .success-icon-inner {
-      position: absolute; inset: 20%;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent3));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.8rem;
-      box-shadow: 0 0 40px rgba(124,58,237,0.6);
-      animation: pulseGlow 2.5s ease-in-out infinite;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      color: #4ade80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .success-title {
       font-family: var(--ff-display);
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
     }
 
     .success-desc {
-      font-size: 0.9375rem;
-      color: var(--clr-muted);
-      max-width: 420px;
+      font-size: 0.94rem;
+      color: var(--clr-text-dim);
+      max-width: 400px;
       line-height: 1.7;
     }
 
     .success-home-btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent2));
-      color: white; font-family: var(--ff-body); font-size: 0.975rem; font-weight: 700;
-      padding: 14px 36px; border-radius: var(--radius-pill);
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #f4f4f5; color: #09090b;
+      font-size: 0.9rem; font-weight: 600;
+      padding: 12px 26px; border-radius: var(--radius-pill);
       text-decoration: none;
-      transition: all 0.3s var(--bounce);
-      box-shadow: 0 8px 32px rgba(124,58,237,0.4);
-      position: relative; overflow: hidden;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
     }
+    .success-home-btn:hover { background: #7c3aed; color: #fff; transform: translateY(-2px); }
 
-    .success-home-btn::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, var(--clr-accent2), var(--clr-accent3));
-      opacity: 0; transition: opacity 0.3s;
-    }
-
-    .success-home-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(124,58,237,0.6); }
-    .success-home-btn:hover::after { opacity: 1; }
-    .success-home-btn span { position: relative; z-index: 1; }
-    .success-home-btn svg { position: relative; z-index: 1; transition: transform 0.3s var(--bounce); }
-    .success-home-btn:hover svg { transform: translateX(5px); }
-
-    /* Another message link */
     .success-retry-link {
-      font-size: 0.875rem;
-      color: var(--clr-muted);
-      cursor: pointer;
-      border-bottom: 1px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
-      background: none; border: none; padding: 0;
-      font-family: var(--ff-body);
+      font-size: 0.85rem; color: var(--clr-muted); cursor: pointer;
+      background: none; border: none; padding: 0; font-family: var(--ff-body);
     }
+    .success-retry-link:hover { color: var(--clr-white); }
 
-    .success-retry-link:hover { color: var(--clr-gold); border-bottom-color: var(--clr-gold); }
-
-    /* Form error inline */
-    .field-error {
-      font-size: 0.78rem;
-      color: #f87171;
-      display: none;
-    }
-
+    .field-error { font-size: 0.78rem; color: #f87171; display: none; }
     .field-error.visible { display: block; }
+    .form-input.err, .form-textarea.err, .form-select.err { border-color: rgba(248,113,113,0.65); }
 
-    .form-input.err, .form-textarea.err, .form-select.err {
-      border-color: rgba(248, 113, 113, 0.6);
-    }
-
-    /* Toast */
     .contact-toast {
       position: fixed;
-      bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
-      background: rgba(22, 22, 30, 0.96);
-      border: 1px solid rgba(124,58,237,0.3);
-      border-radius: 14px;
-      padding: 14px 24px;
-      font-size: 0.875rem;
+      bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #141418;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 0.86rem;
+      color: var(--clr-white);
       display: flex; align-items: center; gap: 10px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
       z-index: 9999;
-      transition: transform 0.4s var(--bounce), opacity 0.3s;
+      transition: transform 0.3s var(--transition), opacity 0.25s;
       opacity: 0;
       pointer-events: none;
-      max-width: calc(100vw - 48px);
+      max-width: calc(100vw - 32px);
     }
-
-    .contact-toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    .contact-toast.error { border-color: rgba(248, 113, 113, 0.4); }
-    .contact-toast .toast-icon { font-size: 1.1rem; flex-shrink: 0; }
-
-    /* Layout */
-    @media (max-width: 768px) {
-      .contact-orb-wrap { max-width: 220px; margin: 0 auto; }
-    }
+    .contact-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .contact-toast.error { border-color: rgba(248,113,113,0.45); }
   </style>
 </head>
 
 <body>
-
-  <!-- Animated background -->
   <div class="bg-mesh" aria-hidden="true"></div>
   <div class="bg-grid"  aria-hidden="true"></div>
 
@@ -425,7 +348,6 @@
     </nav>
   </header>
 
-  <!-- Mobile nav -->
   <nav class="nav-mobile" aria-label="Mobile navigation">
     <a href="index.html">Home</a>
     <a href="team.html">Team</a>
@@ -438,15 +360,14 @@
     <!-- ── PAGE HERO ── -->
     <section class="page-hero" aria-labelledby="contact-heading">
       <div class="page-blob-1" aria-hidden="true"></div>
-      <div class="page-blob-2" aria-hidden="true"></div>
       <div class="page-hero-inner">
-        <div class="page-hero-label">Get In Touch</div>
-        <h1 class="page-hero-title" id="contact-heading">
+        <div class="page-hero-label reveal">Get In Touch</div>
+        <h1 class="page-hero-title reveal reveal-delay-1" id="contact-heading">
           Let's <span class="gradient-text">Connect</span>
         </h1>
-        <p class="page-hero-desc">
-          Have a question, collaboration idea, or just want to say hello?
-          Drop us a message — we'd love to hear from you.
+        <p class="page-hero-desc reveal reveal-delay-2">
+          Have a question, sponsorship opportunity, or collaboration idea? Drop us a message and
+          we'll respond within 1–2 business days.
         </p>
       </div>
     </section>
@@ -455,54 +376,50 @@
     <section style="padding: 0 24px 100px;" aria-label="Contact form section">
       <div class="contact-wrap">
 
-        <!-- ── LEFT: Info panel ── -->
+        <!-- LEFT: Direct contact details -->
         <div class="contact-info-panel reveal">
-
-          <!-- Animated orb -->
-          <div class="contact-orb-wrap" aria-hidden="true">
-            <div class="contact-orb-ring"></div>
-            <div class="contact-orb-ring"></div>
-            <div class="contact-orb-blob"></div>
-            <div class="contact-orbit-dot"></div>
-            <div class="contact-orbit-dot"></div>
-            <div class="contact-orb-center">✉</div>
-          </div>
-
           <div>
-            <h2 class="contact-info-title">
-              We're <span class="gradient-text">here</span> for you.
-            </h2>
-            <p class="contact-info-sub" style="margin-top:12px;">
-              Whether it's about sponsorships, collaborations, or just geeking out about autonomous systems —
-              our inbox is always open.
+            <h2 class="contact-info-title">Direct Channels</h2>
+            <p class="contact-info-sub" style="margin-top:10px;">
+              Prefer reaching out directly? Use the email or phone below for faster coordination.
             </p>
           </div>
 
-          <!-- Info chips -->
           <div class="contact-chips">
             <a href="mailto:contact@vitonomous.com" class="contact-chip">
-              <div class="contact-chip-icon">✉</div>
+              <div class="contact-chip-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
               <div class="contact-chip-text">
                 <span class="contact-chip-label">Email</span>
                 <span class="contact-chip-value">contact@vitonomous.com</span>
               </div>
             </a>
+
             <a href="tel:+919311046300" class="contact-chip">
-              <div class="contact-chip-icon">📞</div>
+              <div class="contact-chip-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
               <div class="contact-chip-text">
                 <span class="contact-chip-label">Phone</span>
                 <span class="contact-chip-value">+91 93110 46300</span>
               </div>
             </a>
+
             <div class="contact-chip">
-              <div class="contact-chip-icon">📍</div>
+              <div class="contact-chip-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
               <div class="contact-chip-text">
                 <span class="contact-chip-label">Location</span>
                 <span class="contact-chip-value">VIT Bhopal University, MP</span>
               </div>
             </div>
+
             <div class="contact-chip">
-              <div class="contact-chip-icon">⏱</div>
+              <div class="contact-chip-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
               <div class="contact-chip-text">
                 <span class="contact-chip-label">Response Time</span>
                 <span class="contact-chip-value">Within 1–2 business days</span>
@@ -511,52 +428,33 @@
           </div>
         </div>
 
-        <!-- ── RIGHT: Form panel ── -->
+        <!-- RIGHT: Form panel -->
         <div class="contact-form-panel reveal reveal-delay-1">
-
-          <!-- Form -->
           <div id="form-area">
             <div class="contact-form-header">
-              <h2 class="contact-form-title">
-                Send a <span class="gradient-text">Message</span>
-              </h2>
+              <h2 class="contact-form-title">Send a Message</h2>
               <p class="contact-form-sub">
                 Fill in the details below and we'll get back to you as soon as possible.
               </p>
             </div>
 
             <form id="contact-form" novalidate>
-
-              <div class="form-row" style="margin-bottom:20px;">
+              <div class="form-row" style="margin-bottom:18px;">
                 <div class="form-group">
-                  <label for="name" class="form-label">
-                    Full Name <span class="req" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    type="text" id="name" name="from_name"
-                    class="form-input" placeholder="Hanish Singla"
-                    autocomplete="name" required
-                  />
+                  <label for="name" class="form-label">Full Name <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="from_name" class="form-input" placeholder="Your name" autocomplete="name" required />
                   <span class="field-error" id="name-error">Please enter your name.</span>
                 </div>
 
                 <div class="form-group">
-                  <label for="email" class="form-label">
-                    Email Address <span class="req" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    type="email" id="email" name="from_email"
-                    class="form-input" placeholder="you@example.com"
-                    autocomplete="email" required
-                  />
+                  <label for="email" class="form-label">Email Address <span class="req" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="from_email" class="form-input" placeholder="you@example.com" autocomplete="email" required />
                   <span class="field-error" id="email-error">Please enter a valid email.</span>
                 </div>
               </div>
 
-              <div class="form-group" style="margin-bottom:20px;">
-                <label for="subject" class="form-label">
-                  Subject <span class="req" aria-hidden="true">*</span>
-                </label>
+              <div class="form-group" style="margin-bottom:18px;">
+                <label for="subject" class="form-label">Subject <span class="req" aria-hidden="true">*</span></label>
                 <select id="subject" name="subject" class="form-select" required>
                   <option value="" disabled selected>Select a topic…</option>
                   <option value="Collaboration">Collaboration / Partnership</option>
@@ -570,66 +468,43 @@
                 <span class="field-error" id="subject-error">Please select a topic.</span>
               </div>
 
-              <div class="form-group" style="margin-bottom:20px;">
-                <label for="message" class="form-label">
-                  Message <span class="req" aria-hidden="true">*</span>
-                </label>
-                <textarea
-                  id="message" name="message"
-                  class="form-textarea" placeholder="Tell us what's on your mind…"
-                  required
-                ></textarea>
+              <div class="form-group" style="margin-bottom:18px;">
+                <label for="message" class="form-label">Message <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" class="form-textarea" placeholder="Tell us what you have in mind…" required></textarea>
                 <span class="field-error" id="message-error">Please write your message.</span>
               </div>
 
-              <p class="form-note" style="margin-bottom:24px;">
-                <span aria-hidden="true">*</span> Required fields. We'll never share your info.
+              <p class="form-note" style="margin-bottom:22px;">
+                <span aria-hidden="true">*</span> Required fields. We never share your information.
               </p>
 
               <button type="submit" class="form-submit" id="submit-btn" aria-label="Send message">
                 <span>Send Message</span>
                 <div class="btn-spinner" aria-hidden="true"></div>
-                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  style="width:18px;height:18px;" aria-hidden="true">
+                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:16px;height:16px;" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
               </button>
-
             </form>
           </div>
 
-          <!-- ── SUCCESS SCREEN ── -->
           <div class="success-screen" id="success-screen" role="status" aria-live="polite">
-            <div class="success-icon-wrap" aria-hidden="true">
-              <div class="success-ring"></div>
-              <div class="success-ring"></div>
-              <div class="success-icon-inner">✅</div>
+            <div class="success-icon-inner" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-
-            <h2 class="success-title">
-              Message <span class="gradient-text">Sent!</span>
-            </h2>
-
+            <h2 class="success-title">Message Sent</h2>
             <p class="success-desc">
-              Thanks for reaching out! We've received your message and will get back to
-              you at <strong id="success-email"></strong> within 1–2 business days.
+              Thanks for reaching out! We've received your message and will reply to
+              <strong id="success-email"></strong> within 1–2 business days.
             </p>
-
             <a href="index.html" class="success-home-btn">
               <span>Back to Home</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                style="width:18px;height:18px;" aria-hidden="true">
-                <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:16px;height:16px;" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-
-            <button class="success-retry-link" id="send-another-btn" type="button">
-              Send another message
-            </button>
+            <button type="button" class="success-retry-link" id="send-another-btn">Send another message</button>
           </div>
-
-        </div><!-- /form panel -->
-      </div><!-- /contact-wrap -->
+        </div>
+      </div>
     </section>
   </main>
 
@@ -640,45 +515,33 @@
         <div class="footer-brand">
           <div class="footer-logo-wrap">
             <div class="footer-logo-img">
-              <img src="images/logo.png" alt="VITonomous Logo" width="40" height="40" loading="lazy" />
+              <img src="images/logo.png" alt="VITonomous Logo" width="38" height="38" loading="lazy" />
             </div>
             <span class="footer-brand-name">VITonomous</span>
           </div>
-          <p class="footer-tagline">
-            VIT Bhopal's autonomous systems team — building intelligent machines that think, move, and compete.
-          </p>
+          <p class="footer-tagline">VIT Bhopal's autonomous systems team — building intelligent machines that think, move, and compete.</p>
           <address class="footer-contact-list" style="font-style:normal;">
-            <div class="footer-contact-item">
-              <span class="fci" aria-hidden="true">💬</span>
-              <a href="contact.html">Contact us</a>
-            </div>
-            <div class="footer-contact-item">
-              <span class="fci" aria-hidden="true">✉</span>
-              <a href="mailto:contact@vitonomous.com">contact@vitonomous.com</a>
-            </div>
-            <div class="footer-contact-item">
-              <span class="fci" aria-hidden="true">📞</span>
-              <a href="tel:+919311046300">+91 93110 46300</a>
-            </div>
+            <div class="footer-contact-item"><span class="fci" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span><a href="mailto:contact@vitonomous.com">contact@vitonomous.com</a></div>
+            <div class="footer-contact-item"><span class="fci" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span><a href="tel:+919311046300">+91 93110 46300</a></div>
           </address>
         </div>
         <div>
           <h3 class="footer-col-title">Navigation</h3>
-            <nav class="footer-links" aria-label="Footer navigation">
-              <a href="index.html">Home</a>
-              <a href="team.html">Our Team</a>
-              <a href="events.html">Events Attended</a>
-              <a href="projects.html">Projects</a>
-              <a href="contact.html">Contact Us</a>
-            </nav>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="team.html">Our Team</a>
+            <a href="events.html">Events Attended</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact Us</a>
+          </nav>
         </div>
         <div>
           <h3 class="footer-col-title">Team</h3>
           <div class="footer-links">
             <a href="team.html">Hanish Singla</a>
-            <a href="team.html">Shraddha Gupta</a>
+            <a href="team.html">Anjali Kumari</a>
             <a href="team.html">Vaishnavi Sen</a>
-            <a href="team.html">Abhash Pandey</a>
+            <a href="team.html">Abhash Kumar</a>
           </div>
         </div>
         <div>
@@ -691,19 +554,10 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">
-          © <span id="footer-year"></span> VITonomous · VIT Bhopal University · All rights reserved.
-        </p>
+        <p class="footer-copy">© <span id="footer-year"></span> VITonomous · VIT Bhopal University · All rights reserved.</p>
         <div class="footer-socials" aria-label="Social media links">
-          <a href="mailto:contact@vitonomous.com" class="social-btn" aria-label="Email VITonomous">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </a>
-          <a href="tel:+919311046300" class="social-btn" aria-label="Call VITonomous">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-          </a>
-          <a href="contact.html" class="social-btn" aria-label="Contact VITonomous">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-          </a>
+          <a href="mailto:contact@vitonomous.com" class="social-btn" aria-label="Email VITonomous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+          <a href="tel:+919311046300" class="social-btn" aria-label="Call VITonomous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></a>
         </div>
       </div>
     </div>
@@ -711,56 +565,38 @@
 
   <!-- Toast notification -->
   <div class="contact-toast" id="contact-toast" role="alert" aria-live="assertive">
-    <span class="toast-icon" id="toast-icon"></span>
+    <span class="toast-icon" id="toast-icon" aria-hidden="true"></span>
     <span id="toast-msg"></span>
   </div>
 
-  <!-- Scripts -->
   <script src="script.js" defer></script>
+  <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
   <script>
-    document.getElementById('footer-year').textContent = new Date().getFullYear();
-  </script>
-
-  <script>
-    /* ── EmailJS init ── */
-    // ⚠️ REPLACE these with your actual EmailJS credentials:
-    //   1. Go to https://www.emailjs.com/ and create a free account
-    //   2. Create an Email Service (Gmail / SMTP) → copy "Service ID"
-    //   3. Create an Email Template with variables:
-    //      {{from_name}}, {{from_email}}, {{subject}}, {{message}}, {{to_email}}
-    //      Set "To Email" in template to: contact@vitonomous.com
-    //      Copy "Template ID"
-    //   4. Go to Account → API Keys → copy "Public Key"
-    //   Then fill in the three constants below:
-
-    const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';   // e.g. 'abc123XYZ'
-    const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';   // e.g. 'service_vitonomous'
-    const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // e.g. 'template_contact'
+    const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
+    const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
+    const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
 
     emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
-    /* ── DOM refs ── */
-    const form         = document.getElementById('contact-form');
-    const submitBtn    = document.getElementById('submit-btn');
-    const formArea     = document.getElementById('form-area');
+    const form          = document.getElementById('contact-form');
+    const submitBtn     = document.getElementById('submit-btn');
+    const formArea      = document.getElementById('form-area');
     const successScreen = document.getElementById('success-screen');
-    const successEmail = document.getElementById('success-email');
-    const sendAnother  = document.getElementById('send-another-btn');
-    const toast        = document.getElementById('contact-toast');
-    const toastMsg     = document.getElementById('toast-msg');
-    const toastIcon    = document.getElementById('toast-icon');
+    const successEmail  = document.getElementById('success-email');
+    const sendAnother   = document.getElementById('send-another-btn');
+    const toast         = document.getElementById('contact-toast');
+    const toastMsg      = document.getElementById('toast-msg');
+    const toastIcon     = document.getElementById('toast-icon');
 
-    /* ── Toast helper ── */
     let toastTimeout;
     function showToast(msg, type = 'success') {
       toastMsg.textContent = msg;
-      toastIcon.textContent = type === 'success' ? '✅' : '⚠️';
+      toastIcon.textContent = type === 'success' ? '✓' : '!';
       toast.className = `contact-toast ${type} show`;
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 5000);
     }
 
-    /* ── Field validation ── */
     function validateField(input, errorId, check) {
       const errEl = document.getElementById(errorId);
       if (!errEl) return true;
@@ -774,7 +610,6 @@
       return true;
     }
 
-    /* Live validation */
     document.getElementById('name').addEventListener('blur', function() {
       validateField(this, 'name-error', v => v.trim().length >= 2);
     });
@@ -788,7 +623,6 @@
       validateField(this, 'message-error', v => v.trim().length >= 10);
     });
 
-    /* ── Form submit ── */
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
 
@@ -797,7 +631,6 @@
       const subjectEl = document.getElementById('subject');
       const messageEl = document.getElementById('message');
 
-      // Validate all
       const v1 = validateField(nameEl,    'name-error',    v => v.trim().length >= 2);
       const v2 = validateField(emailEl,   'email-error',   v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()));
       const v3 = validateField(subjectEl, 'subject-error', v => v !== '');
@@ -808,7 +641,6 @@
         return;
       }
 
-      // Loading state
       submitBtn.disabled = true;
       submitBtn.classList.add('loading');
       submitBtn.querySelector('span').textContent = 'Sending…';
@@ -824,13 +656,10 @@
 
       try {
         await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
-
-        // Show success
         successEmail.textContent = emailEl.value.trim();
         formArea.style.display = 'none';
         successScreen.classList.add('visible');
         form.reset();
-
       } catch (err) {
         console.error('EmailJS error:', err);
         showToast('Could not send — please email us directly at contact@vitonomous.com', 'error');
@@ -840,7 +669,6 @@
       }
     });
 
-    /* ── Send another ── */
     sendAnother.addEventListener('click', function() {
       successScreen.classList.remove('visible');
       formArea.style.display = '';

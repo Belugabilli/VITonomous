@@ -3,46 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
 
   <!-- SEO -->
-  <title>Events Attended — VITonomous</title>
-  <meta name="description" content="Explore all the robotics, AI, and engineering competitions and events attended by VITonomous — VIT Bhopal University's premier autonomous systems team." />
-  <meta name="keywords" content="VITonomous events, robotics competition, VIT Bhopal events, autonomous systems competition, engineering hackathon" />
+  <title>Events Attended — VITonomous | VIT Bhopal University</title>
+  <meta name="description" content="Explore robotics, AI, and engineering competitions, hackathons, and symposiums attended by VITonomous from VIT Bhopal University." />
+  <meta name="keywords" content="VITonomous events, Smart India Hackathon, VIT Ideathon, IEEE Robotics Symposium, VIT Bhopal robotics competitions" />
   <meta name="author" content="VITonomous Team" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://vitonomous.com/events.html" />
 
   <!-- Open Graph -->
   <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="VITonomous" />
+  <meta property="og:locale"      content="en_IN" />
   <meta property="og:url"         content="https://vitonomous.com/events.html" />
   <meta property="og:title"       content="Events Attended — VITonomous" />
-  <meta property="og:description" content="Competitions and events attended by VITonomous at VIT Bhopal University." />
-  <meta property="og:image"       content="images/logo.png" />
+  <meta property="og:description" content="Competitions, hackathons, and engineering events attended by VITonomous at VIT Bhopal University." />
+  <meta property="og:image"       content="https://vitonomous.com/images/logo.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="Events Attended — VITonomous" />
-  <meta name="twitter:description" content="See where VITonomous has competed and showcased their autonomous systems." />
+  <meta name="twitter:description" content="See where VITonomous has competed and showcased engineering prototypes." />
+  <meta name="twitter:image"       content="https://vitonomous.com/images/logo.png" />
 
   <!-- Schema.org -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "VITonomous Events Attended",
-    "description": "Competitions and events participated in by VITonomous team",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem", "position": 1,
-        "item": { "@type": "Event", "name": "Smart India Hackathon 2025", "organizer": { "@type": "Organization", "name": "Government of India" } }
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vitonomous.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Events Attended", "item": "https://vitonomous.com/events.html" }
+        ]
       },
       {
-        "@type": "ListItem", "position": 2,
-        "item": { "@type": "Event", "name": "VIT Ideathon", "organizer": { "@type": "Organization", "name": "VIT Bhopal University" } }
-      },
-      {
-        "@type": "ListItem", "position": 3,
-        "item": { "@type": "Event", "name": "IEEE Robotics Symposium", "organizer": { "@type": "Organization", "name": "IEEE" } }
+        "@type": "ItemList",
+        "name": "VITonomous Events Attended",
+        "description": "Competitions and events participated in by VITonomous team",
+        "itemListElement": [
+          {
+            "@type": "ListItem", "position": 1,
+            "item": { "@type": "Event", "name": "Smart India Hackathon 2025", "organizer": { "@type": "Organization", "name": "Government of India" } }
+          },
+          {
+            "@type": "ListItem", "position": 2,
+            "item": { "@type": "Event", "name": "VIT Ideathon", "organizer": { "@type": "Organization", "name": "VIT Bhopal University" } }
+          },
+          {
+            "@type": "ListItem", "position": 3,
+            "item": { "@type": "Event", "name": "IEEE Robotics Symposium", "organizer": { "@type": "Organization", "name": "IEEE" } }
+          }
+        ]
       }
     ]
   }
@@ -50,245 +65,112 @@
 
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
 
   <style>
-    /* ── Projects Coming Soon — page-scoped styles ── */
-
-    /* Full-page centered layout */
-    .cs-page {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 120px 24px 80px;
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-    }
-
-    /* Blobs */
-    .cs-blob-tl {
-      position: absolute; top: -120px; left: -120px;
-      width: 600px; height: 600px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(124,58,237,0.18), transparent 65%);
-      filter: blur(60px); pointer-events: none;
-      animation: morphShape 14s ease-in-out infinite;
-    }
-
-    .cs-blob-br {
-      position: absolute; bottom: -100px; right: -100px;
-      width: 450px; height: 450px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(6,182,212,0.14), transparent 65%);
-      filter: blur(50px); pointer-events: none;
-      animation: morphShape2 10s ease-in-out infinite;
-    }
-
-    /* Central animated icon */
-    .cs-icon-wrap {
-      position: relative;
-      width: 160px; height: 160px;
-      margin: 0 auto 48px;
-    }
-
-    .cs-ring {
-      position: absolute; inset: 0;
-      border-radius: 50%;
-      border: 1px dashed rgba(124,58,237,0.4);
-      animation: rotateSlow 16s linear infinite;
-    }
-
-    .cs-ring:nth-child(2) {
-      inset: 10%;
-      border-color: rgba(6,182,212,0.3);
-      animation: rotateReverse 10s linear infinite;
-    }
-
-    .cs-ring:nth-child(3) {
-      inset: 22%;
-      border-color: rgba(168,85,247,0.2);
-      animation: rotateSlow 7s linear infinite;
-    }
-
-    .cs-icon-inner {
-      position: absolute; inset: 30%;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent3));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2rem;
-      box-shadow: 0 0 60px rgba(124,58,237,0.7), 0 0 120px rgba(124,58,237,0.25);
-      animation: pulseGlow 3s ease-in-out infinite;
-    }
-
-    /* Orbit dots */
-    .cs-orbit-dot {
-      position: absolute; width: 10px; height: 10px;
-      border-radius: 50%;
-      background: var(--clr-accent2);
-      box-shadow: 0 0 14px rgba(168,85,247,0.9);
-      top: 50%; left: 50%;
-      animation: orbit 6s linear infinite;
-    }
-
-    .cs-orbit-dot:nth-child(5) {
-      background: var(--clr-accent3);
-      box-shadow: 0 0 14px rgba(6,182,212,0.9);
-      animation-duration: 9s;
-      animation-delay: -3.5s;
-    }
-
-    /* Badge */
-    .cs-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--clr-gold);
-      background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.2);
-      padding: 6px 18px; border-radius: var(--radius-pill);
-      margin-bottom: 24px;
-    }
-
-    .cs-badge-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--clr-gold);
-      animation: pulseGlow 2s ease-in-out infinite;
-    }
-
-    /* Headline */
-    .cs-title {
-      font-family: var(--ff-display);
-      font-size: clamp(3rem, 8vw, 6rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.0;
-      margin-bottom: 20px;
-    }
-
-    .cs-subtitle {
-      font-size: clamp(1rem, 2vw, 1.15rem);
-      color: var(--clr-muted);
-      max-width: 520px;
-      margin: 0 auto 48px;
-      line-height: 1.75;
-    }
-
-    /* Waveform loader */
-    .cs-waveform {
-      display: flex; align-items: center; justify-content: center;
-      gap: 5px;
-      margin-bottom: 48px;
-    }
-
-    .cs-wave-bar {
-      width: 4px; border-radius: 2px;
-      background: linear-gradient(to top, var(--clr-accent), var(--clr-accent3));
-      animation: waveform 1.2s ease-in-out infinite;
-    }
-
-    .cs-wave-bar:nth-child(1) { height: 16px; animation-delay: 0s; }
-    .cs-wave-bar:nth-child(2) { height: 28px; animation-delay: 0.1s; }
-    .cs-wave-bar:nth-child(3) { height: 40px; animation-delay: 0.2s; }
-    .cs-wave-bar:nth-child(4) { height: 28px; animation-delay: 0.3s; }
-    .cs-wave-bar:nth-child(5) { height: 18px; animation-delay: 0.4s; }
-    .cs-wave-bar:nth-child(6) { height: 32px; animation-delay: 0.5s; }
-    .cs-wave-bar:nth-child(7) { height: 24px; animation-delay: 0.6s; }
-    .cs-wave-bar:nth-child(8) { height: 38px; animation-delay: 0.7s; }
-    .cs-wave-bar:nth-child(9) { height: 20px; animation-delay: 0.8s; }
-
-    /* Teaser cards */
-    .cs-teaser-grid {
+    .events-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
-      max-width: 800px;
-      width: 100%;
-      margin: 0 auto 48px;
+      margin-top: 16px;
     }
 
-    .cs-teaser-card {
+    @media (max-width: 960px) {
+      .events-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .events-list { grid-template-columns: 1fr; }
+    }
+
+    .milestone-card {
       background: var(--clr-card);
       border: 1px solid var(--clr-border);
-      border-radius: 20px;
-      padding: 28px 22px;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.3s, transform 0.3s var(--bounce);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.25s var(--transition), border-color 0.25s var(--transition), background 0.25s var(--transition);
     }
 
-    .cs-teaser-card::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(124,58,237,0.07), transparent 60%);
-      opacity: 0; transition: opacity 0.3s;
+    .milestone-card:hover {
+      transform: translateY(-3px);
+      background: var(--clr-card-hover);
+      border-color: var(--clr-border-hi);
     }
 
-    .cs-teaser-card:hover { border-color: rgba(124,58,237,0.35); transform: translateY(-4px); }
-    .cs-teaser-card:hover::before { opacity: 1; }
-
-    .cs-teaser-icon {
-      font-size: 1.8rem; margin-bottom: 14px;
-      animation: floatUp 4s ease-in-out infinite;
+    .milestone-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .cs-teaser-card:nth-child(2) .cs-teaser-icon { animation-delay: -1.3s; }
-    .cs-teaser-card:nth-child(3) .cs-teaser-icon { animation-delay: -2.7s; }
-    .cs-teaser-card:nth-child(4) .cs-teaser-icon { animation-delay: -0.7s; }
+    .milestone-tag {
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c4b5fd;
+      background: rgba(124,58,237,0.12);
+      border: 1px solid rgba(167,139,250,0.22);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
 
-    .cs-teaser-name {
+    .milestone-year {
+      font-size: 0.74rem;
+      color: var(--clr-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .milestone-title {
       font-family: var(--ff-display);
-      font-size: 1rem; font-weight: 600;
+      font-size: 1.24rem;
+      font-weight: 600;
       color: var(--clr-white);
-      margin-bottom: 6px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
     }
 
-    .cs-teaser-status {
-      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--clr-gold);
-      display: flex; align-items: center; gap: 6px;
+    .milestone-org {
+      font-size: 0.85rem;
+      color: var(--clr-text-dim);
+      line-height: 1.6;
     }
 
-    .cs-teaser-status::before {
-      content: ''; width: 5px; height: 5px; border-radius: 50%;
-      background: var(--clr-gold);
-      animation: pulseGlow 2s ease-in-out infinite;
+    .status-banner {
+      margin-top: 28px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--clr-border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
-    /* CTA row */
-    .cs-cta-row {
-      display: flex; align-items: center; justify-content: center;
-      gap: 16px; flex-wrap: wrap;
+    .status-banner-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .cs-cta-primary {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent2));
-      color: white; font-family: var(--ff-body); font-size: 0.95rem; font-weight: 700;
-      padding: 13px 32px; border-radius: var(--radius-pill);
-      text-decoration: none;
-      transition: all 0.3s var(--bounce);
-      box-shadow: 0 8px 32px rgba(124,58,237,0.4);
-      position: relative; overflow: hidden;
+    .status-banner-title {
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--clr-white);
     }
 
-    .cs-cta-primary::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, var(--clr-accent2), var(--clr-accent3));
-      opacity: 0; transition: opacity 0.3s;
+    .status-banner-sub {
+      font-size: 0.88rem;
+      color: var(--clr-text-dim);
     }
-
-    .cs-cta-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(124,58,237,0.6); }
-    .cs-cta-primary:hover::after { opacity: 1; }
-    .cs-cta-primary span { position: relative; z-index: 1; }
-    .cs-cta-primary svg { position: relative; z-index: 1; transition: transform 0.3s var(--bounce); }
-    .cs-cta-primary:hover svg { transform: translateX(5px); }
-
-    .cs-cta-secondary {
-      display: inline-flex; align-items: center; gap: 8px;
-      color: var(--clr-muted); font-size: 0.9rem; font-weight: 500;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .cs-cta-secondary:hover { color: var(--clr-white); }
   </style>
 </head>
 
@@ -329,62 +211,71 @@
     <a href="contact.html">Contact Us</a>
   </nav>
 
-    <section class="cs-page" aria-labelledby="cs-heading">
-      <!-- Atmospheric blobs -->
-      <div class="cs-blob-tl" aria-hidden="true"></div>
-      <div class="cs-blob-br" aria-hidden="true"></div>
-
-      <!-- Animated orb icon -->
-      <div class="cs-icon-wrap" aria-hidden="true">
-        <div class="cs-ring"></div>
-        <div class="cs-ring"></div>
-        <div class="cs-ring"></div>
-        <div class="cs-orbit-dot"></div>
-        <div class="cs-orbit-dot"></div>
-        <div class="cs-icon-inner">🛠</div>
+  <main>
+    <section class="page-hero" aria-labelledby="events-heading">
+      <div class="page-blob-1" aria-hidden="true"></div>
+      <div class="page-hero-inner">
+        <div class="page-hero-label reveal">Event Log</div>
+        <h1 class="page-hero-title reveal reveal-delay-1" id="events-heading">
+          Events <span class="gradient-text">Attended</span>
+        </h1>
+        <p class="page-hero-desc reveal reveal-delay-2">
+          Competitions, hackathons, and technical symposiums where our team has tested ideas
+          and built under deadline pressure. Full event write-ups and photos are being added.
+        </p>
       </div>
+    </section>
 
-      <!-- Label -->
-      <div class="cs-badge">
-        <span class="cs-badge-dot"></span>
-        In Development
-      </div>
+    <section style="padding-top:0;" aria-labelledby="events-list-heading">
+      <div class="section-inner">
+        <h2 class="sr-only" id="events-list-heading">Highlights</h2>
 
-      <!-- Headline -->
-      <h1 class="cs-title" id="cs-heading">
-        Events <span class="gradient-text">Attended</span>
-      </h1>
+        <div class="events-list">
+          <article class="milestone-card reveal">
+            <div class="milestone-meta">
+              <span class="milestone-tag">Hackathon</span>
+              <span class="milestone-year">2025</span>
+            </div>
+            <h3 class="milestone-title">Smart India Hackathon</h3>
+            <p class="milestone-org">Organized by the Government of India — national problem-solving sprint focused on applied engineering solutions.</p>
+          </article>
 
-      <p class="cs-subtitle">
-        We're building something extraordinary. Our Events Attended page is currently under construction —
-        check back soon to see what VITonomous is engineering next.
-      </p>
+          <article class="milestone-card reveal reveal-delay-1">
+            <div class="milestone-meta">
+              <span class="milestone-tag">Ideathon</span>
+              <span class="milestone-year">Campus</span>
+            </div>
+            <h3 class="milestone-title">VIT Ideathon</h3>
+            <p class="milestone-org">Hosted at VIT Bhopal University — pitching and validating early autonomous systems concepts and software workflows.</p>
+          </article>
 
-      <!-- Waveform progress indicator -->
-      <div class="cs-waveform" aria-hidden="true" role="presentation">
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-        <div class="cs-wave-bar"></div>
-      </div>
+          <article class="milestone-card reveal reveal-delay-2">
+            <div class="milestone-meta">
+              <span class="milestone-tag">Symposium</span>
+              <span class="milestone-year">Technical</span>
+            </div>
+            <h3 class="milestone-title">IEEE Robotics Symposium</h3>
+            <p class="milestone-org">Organized by IEEE — engaging with robotics researchers, control architectures, and embedded engineering tracks.</p>
+          </article>
+        </div>
 
-      <!-- CTA -->
-      <div class="cs-cta-row">
-        <a href="index.html" class="cs-cta-primary">
-          <span>Back to Home</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            style="width:17px;height:17px;" aria-hidden="true">
-            <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-          </svg>
-        </a>
+        <div class="status-banner reveal reveal-delay-3">
+          <div class="status-banner-text">
+            <div class="status-banner-title">Event gallery &amp; detailed write-ups coming soon</div>
+            <div class="status-banner-sub">Want to invite VITonomous to a competition, hackathon, or tech event?</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="contact.html" class="hero-cta">
+              <span>Invite the Team</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="index.html" class="hero-cta-ghost"><span>Back to Home</span></a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+
   <!-- ── FOOTER ── -->
   <footer role="contentinfo">
     <div class="footer-inner">
@@ -392,33 +283,33 @@
         <div class="footer-brand">
           <div class="footer-logo-wrap">
             <div class="footer-logo-img">
-              <img src="images/logo.png" alt="VITonomous Logo" width="40" height="40" loading="lazy" />
+              <img src="images/logo.png" alt="VITonomous Logo" width="38" height="38" loading="lazy" />
             </div>
             <span class="footer-brand-name">VITonomous</span>
           </div>
           <p class="footer-tagline">VIT Bhopal's autonomous systems team — building intelligent machines that think, move, and compete.</p>
           <address class="footer-contact-list" style="font-style:normal;">
-            <div class="footer-contact-item"><span class="fci" aria-hidden="true">✉</span><a href="mailto:contact@vitonomous.com">contact@vitonomous.com</a></div>
-            <div class="footer-contact-item"><span class="fci" aria-hidden="true">📞</span><a href="tel:+919311046300">+91 93110 46300</a></div>
+            <div class="footer-contact-item"><span class="fci" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span><a href="mailto:contact@vitonomous.com">contact@vitonomous.com</a></div>
+            <div class="footer-contact-item"><span class="fci" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span><a href="tel:+919311046300">+91 93110 46300</a></div>
           </address>
         </div>
         <div>
           <h3 class="footer-col-title">Navigation</h3>
-            <nav class="footer-links" aria-label="Footer navigation">
-              <a href="index.html">Home</a>
-              <a href="team.html">Our Team</a>
-              <a href="events.html">Events Attended</a>
-              <a href="projects.html">Projects</a>
-              <a href="contact.html">Contact Us</a>
-            </nav>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="team.html">Our Team</a>
+            <a href="events.html">Events Attended</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact Us</a>
+          </nav>
         </div>
         <div>
           <h3 class="footer-col-title">Team</h3>
           <div class="footer-links">
             <a href="team.html">Hanish Singla</a>
-            <a href="team.html">Shraddha Gupta</a>
+            <a href="team.html">Anjali Kumari</a>
             <a href="team.html">Vaishnavi Sen</a>
-            <a href="team.html">Abhash Pandey</a>
+            <a href="team.html">Abhash Kumar</a>
           </div>
         </div>
         <div>
@@ -433,38 +324,14 @@
       <div class="footer-bottom">
         <p class="footer-copy">© <span id="footer-year"></span> VITonomous · VIT Bhopal University · All rights reserved.</p>
         <div class="footer-socials" aria-label="Social links">
-          <a href="mailto:contact@vitonomous.com" class="social-btn" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
-          <a href="tel:+919311046300" class="social-btn" aria-label="Phone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></a>
+          <a href="mailto:contact@vitonomous.com" class="social-btn" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+          <a href="tel:+919311046300" class="social-btn" aria-label="Phone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.08 9.82 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></a>
         </div>
       </div>
     </div>
   </footer>
 
   <script src="script.js" defer></script>
-  <script>
-    document.getElementById('footer-year').textContent = new Date().getFullYear();
-
-    /* Filter logic */
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards      = document.querySelectorAll('.event-card');
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.dataset.filter;
-        cards.forEach(card => {
-          const cat = card.dataset.category;
-          const show = filter === 'all' || cat === filter;
-          card.style.display = show ? '' : 'none';
-          if (show) {
-            card.style.animation = 'slideInUp 0.4s cubic-bezier(0.34,1.56,0.64,1) both';
-            setTimeout(() => { card.style.animation = ''; }, 500);
-          }
-        });
-      });
-    });
-  </script>
+  <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
